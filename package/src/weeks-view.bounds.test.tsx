@@ -7,7 +7,7 @@ import {
   fireEvent,
 } from "@testing-library/react";
 import { createRef } from "react";
-import { describe, it, expect, afterEach } from "vitest";
+import { describe, it, expect, afterEach } from "vite-plus/test";
 import {
   Grid,
   GridBody,
