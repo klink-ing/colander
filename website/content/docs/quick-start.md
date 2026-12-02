@@ -19,8 +19,8 @@ is explicit on purpose: the library doesn't bundle one, so you control which imp
 you ship (see [Dates &amp; formats](/docs/dates-and-formats) for the options).
 
 {% callout type="info" %}
-Releases are currently published to the **`alpha`** dist-tag while the API stabilizes —
-`@klinking/colander@alpha` installs the latest prerelease.
+While the API stabilizes, these docs track the newest prerelease, which is published to
+the **`main`** dist-tag: install `@klinking/colander@main` to get it.
 {% /callout %}
 
 ## Provide Temporal
@@ -53,7 +53,8 @@ A quick tour of the parts:
   disable themselves at your `min`/`max` bounds.
 - **`MonthYearString`** — a localized "June 2026" label, wired to the grid via
   `aria-labelledby` and announced politely when the month changes.
-- **`Grid`, `GridHeader`, `GridHeaderCell`, `GridBody`** — the calendar table. A single
+- **`Grid`, `GridHeader`, `GridHeaderCell`, `GridBody`** — the grid that renders the
+  view's days. A single
   `GridHeaderCell` with no `index` renders all seven localized weekday headers.
 - **`WeekTemplate` / `DayCellTemplate` / `DayButton`** — _templates_: you write one row,
   one cell, and one button, and the library stamps them out for every week and day in view.

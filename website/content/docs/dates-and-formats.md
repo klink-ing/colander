@@ -113,7 +113,9 @@ per-view `outOfRangeBehavior` prop — see [MonthView](/docs/month-view) and
 
 `timeZone` (an IANA identifier, defaulting to the system zone) determines:
 
-- which day is highlighted as **today**,
+- which day is highlighted as **today** (also available to your own components as
+  `today()` from `useCalendarStable()`),
+- which month or week a view opens on when nothing is selected (today in that zone),
 - how partial or zoned values convert to grid days,
 - the zone of emitted `ZonedDateTime` values.
 

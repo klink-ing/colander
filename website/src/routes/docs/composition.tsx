@@ -159,7 +159,8 @@ function DocContent() {
           <code>onSelect(date)</code>, <code>setRange(start, end)</code>,{" "}
           <code>selectionMode</code>, <code>minValue</code>/
           <code>maxValue</code>, <code>temporal</code>, <code>locale</code>,{" "}
-          <code>timeZone</code>, <code>weekStartDay</code>.
+          <code>timeZone</code>, <code>weekStartDay</code>, and{" "}
+          <code>today()</code> (today's date in <code>timeZone</code>).
         </li>
         <li>
           <code>useCalendarState()</code> — live selection state:{" "}

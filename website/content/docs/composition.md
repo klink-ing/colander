@@ -118,7 +118,7 @@ When the shipped parts aren't enough, use the same hooks and contexts they're bu
 
 - `useCalendarStable()` — stable config and actions: `onSelect(date)`,
   `setRange(start, end)`, `selectionMode`, `minValue`/`maxValue`, `temporal`, `locale`,
-  `timeZone`, `weekStartDay`.
+  `timeZone`, `weekStartDay`, and `today()` (today's date in `timeZone`).
 - `useCalendarState()` — live selection state: `selected`, `selectedDates`,
   `rangeStart`/`rangeEnd`, `hoveredDate`, `previewStart`/`previewEnd`.
 - `useMonthViewState()` / `useWeeksViewState()` — view state: the visible month data

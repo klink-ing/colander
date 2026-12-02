@@ -234,10 +234,10 @@ function DocContent() {
       </ul>
       <Tags.Callout type="warning">
         <Tags.Paragraph>
-          Colander is <strong>pre-stable</strong>. The API is still evolving and
-          releases are published to the <code>alpha</code> npm dist-tag. Pin
-          your version and read release notes when upgrading. The first stable
-          release will be <code>3.0.0</code>.
+          Colander is <strong>pre-stable</strong>: the API is still evolving.
+          These docs track the newest prerelease, published to the{" "}
+          <code>main</code> npm dist-tag (<code>@klinking/colander@main</code>).
+          Pin your version and read the release notes when upgrading.
         </Tags.Paragraph>
       </Tags.Callout>
       <Tags.Heading level={2} id="next-steps">

@@ -76,8 +76,11 @@ Outside days carry `data-outside-month` (and `data-hidden` when hidden) for styl
 whether the user can still _page_ past them:
 
 - `"unbounded"` _(default)_ — page freely; out-of-range days simply render disabled.
-- `"stop"` — `PrevMonthButton`/`NextMonthButton` disable once the destination month
-  crosses a bound.
+- `"stop"` — paging stops once the destination month crosses a bound:
+  `PrevMonthButton`/`NextMonthButton` disable, and programmatic `goNextMonth`/`goPrevMonth`
+  (from `useMonthViewStable()`) do nothing.
+
+A lone `min` or `max` is honored; the missing side is unlimited.
 
 ## Week numbers
 

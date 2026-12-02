@@ -49,12 +49,12 @@ function DocContent() {
       </Tags.Paragraph>
       <Tags.Callout type="info">
         <Tags.Paragraph>
-          Releases are currently published to the{" "}
+          While the API stabilizes, these docs track the newest prerelease,
+          which is published to the{" "}
           <strong>
-            <code>alpha</code>
+            <code>main</code>
           </strong>{" "}
-          dist-tag while the API stabilizes —{" "}
-          <code>@klinking/colander@alpha</code> installs the latest prerelease.
+          dist-tag: install <code>@klinking/colander@main</code> to get it.
         </Tags.Paragraph>
       </Tags.Callout>
       <Tags.Heading level={2} id="provide-temporal">
@@ -115,8 +115,9 @@ function DocContent() {
             <code>Grid</code>, <code>GridHeader</code>,{" "}
             <code>GridHeaderCell</code>, <code>GridBody</code>
           </strong>{" "}
-          — the calendar table. A single <code>GridHeaderCell</code> with no{" "}
-          <code>index</code> renders all seven localized weekday headers.
+          — the grid that renders the view's days. A single{" "}
+          <code>GridHeaderCell</code> with no <code>index</code> renders all
+          seven localized weekday headers.
         </li>
         <li>
           <strong>

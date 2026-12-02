@@ -198,6 +198,11 @@ function DocContent() {
         </li>
       </ul>
       <Tags.Paragraph>
+        No preview is shown for days that can't be selected (disabled by{" "}
+        <code>min</code>/<code>max</code> or <code>isDateDisabled</code>) or
+        while the calendar is <code>readOnly</code>.
+      </Tags.Paragraph>
+      <Tags.Paragraph>
         You can also take the preview over entirely with the{" "}
         <code>previewRange</code> prop — pass a <code>DateRange</code> to
         display, or <code>null</code> to hide it. This is how you'd preview a

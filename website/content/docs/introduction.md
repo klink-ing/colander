@@ -112,9 +112,9 @@ Honesty saves you an afternoon:
   target, you'll ship a small polyfill (see the [Quick start](/docs/quick-start)).
 
 {% callout type="warning" %}
-{% $projectName %} is **pre-stable**. The API is still evolving and releases are published
-to the `alpha` npm dist-tag. Pin your version and read release notes when upgrading. The
-first stable release will be `3.0.0`.
+{% $projectName %} is **pre-stable**: the API is still evolving. These docs track the
+newest prerelease, published to the `main` npm dist-tag (`@klinking/colander@main`). Pin
+your version and read the release notes when upgrading.
 {% /callout %}
 
 ## Next steps

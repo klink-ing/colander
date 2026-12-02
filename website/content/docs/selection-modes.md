@@ -98,6 +98,9 @@ committed if the user clicked the hovered day. It surfaces in three places:
 - the `RangePreview` overlay component,
 - `onHoveredDateChange`, if you want to react to hovering yourself.
 
+No preview is shown for days that can't be selected (disabled by `min`/`max` or
+`isDateDisabled`) or while the calendar is `readOnly`.
+
 You can also take the preview over entirely with the `previewRange` prop — pass a
 `DateRange` to display, or `null` to hide it. This is how you'd preview a range from an
 external input (e.g. "next weekend" buttons above the calendar).

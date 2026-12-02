@@ -172,11 +172,17 @@ function DocContent() {
           out-of-range days simply render disabled.
         </li>
         <li>
-          <code>"stop"</code> — <code>PrevMonthButton</code>/
-          <code>NextMonthButton</code> disable once the destination month
-          crosses a bound.
+          <code>"stop"</code> — paging stops once the destination month crosses
+          a bound: <code>PrevMonthButton</code>/<code>NextMonthButton</code>{" "}
+          disable, and programmatic <code>goNextMonth</code>/
+          <code>goPrevMonth</code> (from <code>useMonthViewStable()</code>) do
+          nothing.
         </li>
       </ul>
+      <Tags.Paragraph>
+        A lone <code>min</code> or <code>max</code> is honored; the missing side
+        is unlimited.
+      </Tags.Paragraph>
       <Tags.Heading level={2} id="week-numbers">
         Week numbers
       </Tags.Heading>

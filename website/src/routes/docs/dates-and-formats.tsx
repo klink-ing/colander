@@ -231,7 +231,13 @@ function DocContent() {
       </Tags.Paragraph>
       <ul>
         <li>
-          which day is highlighted as <strong>today</strong>,
+          which day is highlighted as <strong>today</strong> (also available to
+          your own components as <code>today()</code> from{" "}
+          <code>useCalendarStable()</code>),
+        </li>
+        <li>
+          which month or week a view opens on when nothing is selected (today in
+          that zone),
         </li>
         <li>how partial or zoned values convert to grid days,</li>
         <li>

@@ -142,7 +142,8 @@ function DocContent() {
         </li>
         <li>
           Keyboard: arrowing or paging focus past the window edge scrolls it
-          automatically.
+          automatically (unless a <code>stop</code> bound refuses the move — see
+          below).
         </li>
         <li>
           <strong>Imperative scrolling</strong> — <code>WeeksView</code> (and{" "}
@@ -188,7 +189,7 @@ function DocContent() {
               <code>"stop"</code>
             </td>
             <td>
-              Nav buttons disable once the next step would show no in-range day
+              Navigation halts once the next step would show no in-range day
             </td>
           </tr>
           <tr>
@@ -217,6 +218,24 @@ function DocContent() {
           </tr>
         </tbody>
       </table>
+      <Tags.Paragraph>
+        <code>"stop"</code> and <code>"stop-shrink"</code> are enforced
+        everywhere, not just on the buttons: at the edge,{" "}
+        <code>PrevWeeksButton</code>/<code>NextWeeksButton</code> disable, and{" "}
+        <code>goNext</code>/<code>goPrev</code>, <code>scrollToWeek</code>, and
+        keyboard paging all refuse the move.
+      </Tags.Paragraph>
+      <Tags.Paragraph>
+        When the window has shrunk, navigation works from the rows actually
+        shown: a <code>scrollBy="page"</code> step, <code>PageUp</code>/
+        <code>PageDown</code>, and <code>End</code> use the shown row count, and{" "}
+        <code>WindowInfo.weekCount</code> reports it (it can be smaller than the{" "}
+        <code>weekCount</code> prop).
+      </Tags.Paragraph>
+      <Tags.Paragraph>
+        You don't need both bounds: a lone <code>min</code> or <code>max</code>{" "}
+        is honored, and the missing side is unlimited.
+      </Tags.Paragraph>
       <Tags.Paragraph>
         <code>"snap"</code> and <code>"snap-shrink"</code> only differ when the
         selectable range spans <em>fewer</em> weeks than <code>weekCount</code>:

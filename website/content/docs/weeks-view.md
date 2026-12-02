@@ -50,7 +50,8 @@ them is mostly a matter of swapping the root and navigation.
 - **`PrevWeeksButton` / `NextWeeksButton`** shift the window; **`scrollBy`** decides the
   step — `"row"` (one week, default) or `"page"` (a full `weekCount`).
 - **`WeekCount`** renders the number of visible weeks, if you want it in your UI.
-- Keyboard: arrowing or paging focus past the window edge scrolls it automatically.
+- Keyboard: arrowing or paging focus past the window edge scrolls it automatically
+  (unless a `stop` bound refuses the move — see below).
 - **Imperative scrolling** — `WeeksView` (and `WeeksView.Root`) forwards a ref with a
   `scrollToWeek(target, { snap })` handle:
 
@@ -79,10 +80,21 @@ With `min`/`max` set, `outOfRangeBehavior` controls how the _window_ treats the 
 | Value                     | Behavior                                                                                   |
 | ------------------------- | ------------------------------------------------------------------------------------------ |
 | `"unbounded"` _(default)_ | Scroll freely; out-of-range days render disabled                                           |
-| `"stop"`                  | Nav buttons disable once the next step would show no in-range day                          |
+| `"stop"`                  | Navigation halts once the next step would show no in-range day                             |
 | `"stop-shrink"`           | Like `"stop"`, but the window shrinks near the edge instead of showing fully-disabled rows |
 | `"snap"`                  | Overshooting jumps snap the window edge to the first/last in-range week                    |
 | `"snap-shrink"`           | Snap, then trim any remaining fully-disabled rows                                          |
+
+`"stop"` and `"stop-shrink"` are enforced everywhere, not just on the buttons: at the
+edge, `PrevWeeksButton`/`NextWeeksButton` disable, and `goNext`/`goPrev`, `scrollToWeek`,
+and keyboard paging all refuse the move.
+
+When the window has shrunk, navigation works from the rows actually shown: a
+`scrollBy="page"` step, `PageUp`/`PageDown`, and `End` use the shown row count, and
+`WindowInfo.weekCount` reports it (it can be smaller than the `weekCount` prop).
+
+You don't need both bounds: a lone `min` or `max` is honored, and the missing side is
+unlimited.
 
 `"snap"` and `"snap-shrink"` only differ when the selectable range spans _fewer_ weeks
 than `weekCount`: snapping can pin only one edge, so the window overhangs the other —
