@@ -1,8 +1,9 @@
 name: CI
 
 on:
+  # Every release branch: the promote bot waits for CI on a promotion PR.
   pull_request:
-    branches: [main]
+    branches: [main, beta, stable]
 
 permissions:
   contents: read
@@ -22,7 +23,3 @@ jobs:
           run-install: true
 
       - run: vp run ready
-
-      - run: npx semantic-release --dry-run
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

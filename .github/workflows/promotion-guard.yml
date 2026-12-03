@@ -1,0 +1,23 @@
+name: Promotion guard
+
+# Promotions and syncs between the release branches are landed by the
+# `promote` label, and the merge button can only squash. As a required check,
+# this fails on any PR whose head is a release branch or a sync/* branch, so
+# the button stays shut on them. See https://github.com/klink-ing/release-kit.
+
+on:
+  pull_request:
+    branches: [main, beta, stable]
+    types: [opened, edited, synchronize, reopened]
+
+permissions: {}
+
+jobs:
+  promotion-guard:
+    name: promotion-guard
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check for a promotion
+        uses: klink-ing/release-kit/actions/promotion-guard@264b549413db8c3102174a3abfb83dc4e6eae623 # v1.0.0
+        with:
+          integration-branch: main

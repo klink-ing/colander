@@ -5,7 +5,7 @@ name: Sync generated files
 # easily, and commit-if-changed exits clean when nothing was regenerated.
 on:
   pull_request:
-    branches: [main]
+    branches: [main, beta, stable]
 
 permissions:
   contents: write
@@ -14,7 +14,13 @@ jobs:
   sync:
     # Dependabot runs get no Actions secrets, so the app token can't be minted.
     # Drift from dependency bumps is picked up by the next non-Dependabot PR.
-    if: github.event.pull_request.user.login != 'dependabot[bot]'
+    # Promotions and syncs are skipped: their heads are release branches,
+    # which only the release bot may push to, and the files were already
+    # regenerated on the PRs that brought the changes in.
+    if: >-
+      github.event.pull_request.user.login != 'dependabot[bot]' &&
+      !contains(fromJSON('["main", "beta", "stable"]'), github.head_ref) &&
+      !startsWith(github.head_ref, 'sync/')
     runs-on: ubuntu-latest
     steps:
       - name: Generate GitHub App token

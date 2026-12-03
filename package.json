@@ -8,14 +8,8 @@
     "prepare": "vp config"
   },
   "devDependencies": {
-    "@anolilab/semantic-release-pnpm": "catalog:",
-    "@semantic-release/commit-analyzer": "catalog:",
-    "@semantic-release/github": "catalog:",
-    "@semantic-release/release-notes-generator": "catalog:",
     "@types/node": "catalog:",
-    "conventional-changelog-conventionalcommits": "catalog:",
     "eslint-plugin-tailwind-canonical-classes": "catalog:",
-    "semantic-release": "catalog:",
     "tsx": "catalog:",
     "vite-plus": "catalog:voidzero"
   },
