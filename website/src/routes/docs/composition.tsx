@@ -6,7 +6,7 @@ import { PROJECT_NAME } from "#/config";
 const frontmatter = {
   title: "Composition",
   description:
-    "How Colander components fit together — templates, the render prop, and building your own parts.",
+    "How Colander components fit together: templates, the render prop and building your own parts.",
   order: 10,
   section: "Guides",
 };
@@ -69,7 +69,7 @@ function DocContent() {
         }
       </Tags.CodeBlock>
       <Tags.Paragraph>
-        Each instance receives its own state — <code>DayCellTemplate</code> and{" "}
+        Each instance receives its own state: <code>DayCellTemplate</code> and{" "}
         <code>DayButton</code> know their <code>date</code>,{" "}
         <code>columnIndex</code>, and every selection flag for that specific
         day. You can also opt out of iteration:{" "}
@@ -83,7 +83,7 @@ function DocContent() {
       <Tags.Paragraph>
         <code>MonthView</code> and <code>WeeksView</code> fold a{" "}
         <code>CalendarProvider</code> and the corresponding <code>.Root</code>{" "}
-        into one component — ideal for the common case:
+        into one component, which suits the common case:
       </Tags.Paragraph>
       <Tags.CodeBlock data-language="tsx">
         {
@@ -91,8 +91,8 @@ function DocContent() {
         }
       </Tags.CodeBlock>
       <Tags.Paragraph>
-        Use the explicit form when you need to place the provider yourself — for
-        example, to share one selection between two views, or to read calendar
+        Use the explicit form when you need to place the provider yourself, for
+        example to share one selection between two views or to read calendar
         state from components that live outside the view:
       </Tags.Paragraph>
       <Tags.CodeBlock data-language="tsx">
@@ -101,8 +101,8 @@ function DocContent() {
         }
       </Tags.CodeBlock>
       <Tags.Paragraph>
-        Both forms accept the same props; the wrapper simply forwards view props
-        to <code>.Root</code> and everything else to the provider.
+        Both forms accept the same props; the wrapper forwards view props to{" "}
+        <code>.Root</code> and everything else to the provider.
       </Tags.Paragraph>
       <Tags.Heading level={2} id="the-render-prop">
         The render prop
@@ -125,8 +125,8 @@ function DocContent() {
           <strong>
             Always spread <code>props</code>
           </strong>{" "}
-          onto your element — they carry the event handlers, ARIA attributes,
-          and <code>data-*</code> state the library manages.
+          onto your element. They carry the event handlers, ARIA attributes, and{" "}
+          <code>data-*</code> state the library manages.
         </li>
         <li>
           <strong>
@@ -155,7 +155,7 @@ function DocContent() {
       </Tags.Paragraph>
       <ul>
         <li>
-          <code>useCalendarStable()</code> — stable config and actions:{" "}
+          <code>useCalendarStable()</code>: stable config and actions:{" "}
           <code>onSelect(date)</code>, <code>setRange(start, end)</code>,{" "}
           <code>selectionMode</code>, <code>minValue</code>/
           <code>maxValue</code>, <code>temporal</code>, <code>locale</code>,{" "}
@@ -163,19 +163,19 @@ function DocContent() {
           <code>today()</code> (today's date in <code>timeZone</code>).
         </li>
         <li>
-          <code>useCalendarState()</code> — live selection state:{" "}
+          <code>useCalendarState()</code>: live selection state:{" "}
           <code>selected</code>, <code>selectedDates</code>,{" "}
           <code>rangeStart</code>/<code>rangeEnd</code>,{" "}
           <code>hoveredDate</code>, <code>previewStart</code>/
           <code>previewEnd</code>.
         </li>
         <li>
-          <code>useMonthViewState()</code> / <code>useWeeksViewState()</code> —
+          <code>useMonthViewState()</code> / <code>useWeeksViewState()</code>:
           view state: the visible month data (<code>allMonths</code>) or the
           weeks window (<code>windowInfo</code>).
         </li>
         <li>
-          <code>DayCellDataContext</code> / <code>GridContext</code> — inside a
+          <code>DayCellDataContext</code> / <code>GridContext</code>: inside a
           cell, the cell's <code>date</code> and the grid's{" "}
           <code>orientation</code>.
         </li>

@@ -29,7 +29,7 @@ function DocContent() {
     <article>
       <Tags.Paragraph>
         <code>MonthView</code> displays one or more month grids and pages
-        between them — the classic date picker layout. It manages the visible
+        between them, the classic date picker layout. It manages the visible
         month(s), keyboard focus, and navigation; selection state comes from its{" "}
         <a href="/docs/calendar-provider">CalendarProvider</a>.
       </Tags.Paragraph>
@@ -65,8 +65,8 @@ function DocContent() {
       <Tags.Paragraph>
         By default the view manages the visible month itself, starting at the
         selection or today (<code>defaultMonth</code> overrides the start). To
-        control it — syncing with a URL, an agenda pane, or a "jump to date"
-        input — pass <code>month</code> and update it in{" "}
+        control it, for example to sync with a URL, an agenda pane or a "jump to
+        date" input, pass <code>month</code> and update it in{" "}
         <code>onMonthChange</code>:
       </Tags.Paragraph>
       <Tags.CodeBlock data-language="tsx">
@@ -92,7 +92,7 @@ function DocContent() {
       <Tags.Paragraph>
         Give each grid its own label with{" "}
         <code>{"MonthYearString monthIndex={i}"}</code>. Range selection spans
-        grids naturally — a range can start in one month and end in another.
+        grids: a range can start in one month and end in another.
       </Tags.Paragraph>
       <Tags.Heading level={2} id="grid-shape">
         Grid shape
@@ -101,16 +101,16 @@ function DocContent() {
         <li>
           <strong>
             <code>fixedWeeks</code>
-          </strong>{" "}
-          — always render 6 week rows, padding with adjacent-month days.
+          </strong>
+          : always render 6 week rows, padding with adjacent-month days.
           February 2026 (4 rows) and August 2026 (6 rows) take the same height,
           so nothing below the calendar jumps as users page.
         </li>
         <li>
           <strong>
             <code>outsideDays</code>
-          </strong>{" "}
-          — what to do with the adjacent-month days that pad the first and last
+          </strong>
+          : what to do with the adjacent-month days that pad the first and last
           weeks:
         </li>
       </ul>
@@ -168,12 +168,12 @@ function DocContent() {
       </Tags.Paragraph>
       <ul>
         <li>
-          <code>"unbounded"</code> <em>(default)</em> — page freely;
-          out-of-range days simply render disabled.
+          <code>"unbounded"</code> <em>(default)</em>: page freely; out-of-range
+          days render disabled.
         </li>
         <li>
-          <code>"stop"</code> — paging stops once the destination month crosses
-          a bound: <code>PrevMonthButton</code>/<code>NextMonthButton</code>{" "}
+          <code>"stop"</code>: paging stops once the destination month crosses a
+          bound: <code>PrevMonthButton</code>/<code>NextMonthButton</code>{" "}
           disable, and programmatic <code>goNextMonth</code>/
           <code>goPrevMonth</code> (from <code>useMonthViewStable()</code>) do
           nothing.

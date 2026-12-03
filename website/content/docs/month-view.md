@@ -5,7 +5,7 @@ order: 21
 section: Components
 ---
 
-`MonthView` displays one or more month grids and pages between them — the classic date
+`MonthView` displays one or more month grids and pages between them, the classic date
 picker layout. It manages the visible month(s), keyboard focus, and navigation; selection
 state comes from its [CalendarProvider](/docs/calendar-provider).
 
@@ -27,8 +27,8 @@ Use `MonthView` directly for the common case (it wraps a provider for you), or
 ### Controlled month
 
 By default the view manages the visible month itself, starting at the selection or today
-(`defaultMonth` overrides the start). To control it — syncing with a URL, an agenda pane,
-or a "jump to date" input — pass `month` and update it in `onMonthChange`:
+(`defaultMonth` overrides the start). To control it, for example to sync with a URL, an agenda pane
+or a "jump to date" input, pass `month` and update it in `onMonthChange`:
 
 ```tsx
 const [month, setMonth] = useState(() =>
@@ -51,14 +51,14 @@ still moves by single months, revealing one new month per click:
 {% example file="multiple-months.tsx" /%}
 
 Give each grid its own label with `MonthYearString monthIndex={i}`. Range selection spans
-grids naturally — a range can start in one month and end in another.
+grids: a range can start in one month and end in another.
 
 ## Grid shape
 
-- **`fixedWeeks`** — always render 6 week rows, padding with adjacent-month days.
+- **`fixedWeeks`**: always render 6 week rows, padding with adjacent-month days.
   February 2026 (4 rows) and August 2026 (6 rows) take the same height, so nothing below
   the calendar jumps as users page.
-- **`outsideDays`** — what to do with the adjacent-month days that pad the first and last
+- **`outsideDays`**: what to do with the adjacent-month days that pad the first and last
   weeks:
 
 | Value                   | Behavior                                                                 |
@@ -75,8 +75,8 @@ Outside days carry `data-outside-month` (and `data-hidden` when hidden) for styl
 `min`/`max` disable out-of-range days everywhere. `outOfRangeBehavior` additionally decides
 whether the user can still _page_ past them:
 
-- `"unbounded"` _(default)_ — page freely; out-of-range days simply render disabled.
-- `"stop"` — paging stops once the destination month crosses a bound:
+- `"unbounded"` _(default)_: page freely; out-of-range days render disabled.
+- `"stop"`: paging stops once the destination month crosses a bound:
   `PrevMonthButton`/`NextMonthButton` disable, and programmatic `goNextMonth`/`goPrevMonth`
   (from `useMonthViewStable()`) do nothing.
 

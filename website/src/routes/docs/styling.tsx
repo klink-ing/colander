@@ -6,7 +6,7 @@ import { PROJECT_NAME } from "#/config";
 const frontmatter = {
   title: "Styling",
   description:
-    "Style Colander with plain CSS, Tailwind, or any tool — via data attributes and the render prop.",
+    "Style Colander with plain CSS, Tailwind or any other tool, using data attributes and the render prop.",
   order: 11,
   section: "Guides",
 };
@@ -37,21 +37,21 @@ function DocContent() {
         <li>
           <strong>
             <code>className</code>
-          </strong>{" "}
-          — every part accepts one.
+          </strong>
+          : every part accepts one.
         </li>
         <li>
           <strong>
             <code>data-*</code> attributes
-          </strong>{" "}
-          — state stamped onto the element; target it with CSS attribute
+          </strong>
+          : state written onto the element; target it with CSS attribute
           selectors.
         </li>
         <li>
           <strong>
             The <code>render</code> prop
-          </strong>{" "}
-          — replace the element and read the typed <code>state</code> object
+          </strong>
+          : replace the element and read the typed <code>state</code> object
           directly (see <a href="/docs/composition">Composition</a>).
         </li>
       </ol>
@@ -94,7 +94,7 @@ function DocContent() {
             <td>
               <code>data-date="2026-06-20"</code>
             </td>
-            <td>Always — the cell's ISO date (a value, not a flag)</td>
+            <td>Always: the cell's ISO date (a value, not a flag)</td>
           </tr>
           <tr>
             <td>
@@ -198,9 +198,9 @@ function DocContent() {
         <code>data-range-preview-in-range</code>,{" "}
         <code>data-range-preview-start</code>,{" "}
         <code>data-range-preview-end</code>,{" "}
-        <code>data-range-preview-boundary</code>, and so on — so you can render
-        "what would happen if you clicked here" more subtly than the committed
-        range.
+        <code>data-range-preview-boundary</code>, and so on. That lets you
+        render "what would happen if you clicked here" more subtly than the
+        committed range.
       </Tags.Paragraph>
       <Tags.Heading level={3} id="other-parts">
         Other parts
@@ -295,7 +295,7 @@ function DocContent() {
         Styling day states: a range example
       </Tags.Heading>
       <Tags.Paragraph>
-        Range styling composes from the day attributes alone — no extra
+        Range styling composes from the day attributes alone, with no extra
         components needed:
       </Tags.Paragraph>
       <Tags.CodeBlock data-language="css">
@@ -314,8 +314,8 @@ function DocContent() {
         report where the range intersects the week: <code>startIndex</code> /{" "}
         <code>endIndex</code> (column positions), <code>extendsBefore</code> /{" "}
         <code>extendsAfter</code> (whether the range continues into adjacent
-        weeks — flatten the pill's corners on that side), and{" "}
-        <code>active</code> (whether the range touches this week at all).
+        weeks; flatten the pill's corners on that side), and <code>active</code>{" "}
+        (whether the range touches this week at all).
       </Tags.Paragraph>
       <Tags.Paragraph>
         Because positioning an overlay across table columns requires a CSS-grid
@@ -328,9 +328,9 @@ function DocContent() {
       </Tags.CodeBlock>
       <Tags.Paragraph>
         This pairs with laying out <code>Grid</code> as{" "}
-        <code>display: grid</code> — see the interactive{" "}
-        <a href="/demo">demo</a> source for a complete Tailwind implementation,
-        including vertical orientation and week-number offsets.
+        <code>display: grid</code>. The interactive <a href="/demo">demo</a>{" "}
+        source has a complete Tailwind implementation, including vertical
+        orientation and week-number offsets.
       </Tags.Paragraph>
       <Tags.Heading level={2} id="grid-layout-tips">
         Grid layout tips
@@ -339,7 +339,7 @@ function DocContent() {
         <li>
           <code>Grid</code> renders a <code>{"<table>"}</code>, which styles
           fine for simple calendars. For overlays, subgrid tricks, or vertical
-          orientation, restyle it with <code>display: grid</code> — the library
+          orientation, restyle it with <code>display: grid</code>. The library
           sets the CSS custom properties <code>--calendar-days-per-week</code>{" "}
           and <code>--calendar-weeks-in-month</code> on the grid element so your
           template can use{" "}
@@ -355,8 +355,7 @@ function DocContent() {
           explicit grid placement via <code>render</code>.
         </li>
         <li>
-          Don't forget <code>:focus-visible</code> styles on{" "}
-          <code>DayButton</code> — see{" "}
+          Add <code>:focus-visible</code> styles on <code>DayButton</code>; see{" "}
           <a href="/docs/accessibility">Accessibility</a>.
         </li>
       </ul>

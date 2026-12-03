@@ -1,6 +1,6 @@
 ---
 title: Styling
-description: Style $projectName with plain CSS, Tailwind, or any tool — via data attributes and the render prop.
+description: Style $projectName with plain CSS, Tailwind or any other tool, using data attributes and the render prop.
 order: 11
 section: Guides
 ---
@@ -9,10 +9,10 @@ section: Guides
 yourself, and exposes its interaction state on the DOM so your styles can react to it.
 There are three layers, from simplest to most powerful:
 
-1. **`className`** — every part accepts one.
-2. **`data-*` attributes** — state stamped onto the element; target it with CSS attribute
+1. **`className`**: every part accepts one.
+2. **`data-*` attributes**: state written onto the element; target it with CSS attribute
    selectors.
-3. **The `render` prop** — replace the element and read the typed `state` object directly
+3. **The `render` prop**: replace the element and read the typed `state` object directly
    (see [Composition](/docs/composition)).
 
 ## Styling with data attributes
@@ -60,7 +60,7 @@ With Tailwind, use the `data-*` variants directly on `className`:
 
 | Attribute                | Present when                                              |
 | ------------------------ | --------------------------------------------------------- |
-| `data-date="2026-06-20"` | Always — the cell's ISO date (a value, not a flag)        |
+| `data-date="2026-06-20"` | Always: the cell's ISO date (a value, not a flag)         |
 | `data-selected`          | The day is selected                                       |
 | `data-today`             | The day is today (in the calendar's `timeZone`)           |
 | `data-disabled`          | Disabled via `min`/`max`, `isDateDisabled`, or `disabled` |
@@ -82,7 +82,7 @@ Range selection adds:
 The hover **preview** range (see [Selection modes](/docs/selection-modes)) mirrors the same
 set with a `data-range-preview-*` prefix: `data-range-preview-in-range`,
 `data-range-preview-start`, `data-range-preview-end`, `data-range-preview-boundary`, and so
-on — so you can render "what would happen if you clicked here" more subtly than the
+on. That lets you render "what would happen if you clicked here" more subtly than the
 committed range.
 
 ### Other parts
@@ -103,7 +103,7 @@ kebab-cased name.
 
 ## Styling day states: a range example
 
-Range styling composes from the day attributes alone — no extra components needed:
+Range styling composes from the day attributes alone, with no extra components needed:
 
 ```css
 .day[data-in-range] {
@@ -138,7 +138,7 @@ For pill-shaped range highlights that render _behind_ a whole week's days as one
 (rather than per-cell backgrounds), add `RangeSelected` / `RangePreview` inside your
 `WeekTemplate`. They're `<td>` overlays that report where the range intersects the week:
 `startIndex` / `endIndex` (column positions), `extendsBefore` / `extendsAfter` (whether the
-range continues into adjacent weeks — flatten the pill's corners on that side), and
+range continues into adjacent weeks; flatten the pill's corners on that side), and
 `active` (whether the range touches this week at all).
 
 Because positioning an overlay across table columns requires a CSS-grid layout, these are
@@ -166,19 +166,19 @@ typically used with the `render` prop:
 </WeekTemplate>
 ```
 
-This pairs with laying out `Grid` as `display: grid` — see the interactive
-[demo](/demo) source for a complete Tailwind implementation, including vertical
+This pairs with laying out `Grid` as `display: grid`. The interactive
+[demo](/demo) source has a complete Tailwind implementation, including vertical
 orientation and week-number offsets.
 
 ## Grid layout tips
 
 - `Grid` renders a `<table>`, which styles fine for simple calendars. For overlays,
-  subgrid tricks, or vertical orientation, restyle it with `display: grid` — the library
+  subgrid tricks, or vertical orientation, restyle it with `display: grid`. The library
   sets the CSS custom properties `--calendar-days-per-week` and
   `--calendar-weeks-in-month` on the grid element so your template can use
   `grid-template-columns: repeat(var(--calendar-days-per-week), 1fr)`.
 - `WeekTemplate` exposes `state.gridRowIndex` (WeeksView only) and `DayCellTemplate`
   exposes `state.columnIndex` + `state.orientation` for explicit grid placement via
   `render`.
-- Don't forget `:focus-visible` styles on `DayButton` — see
+- Add `:focus-visible` styles on `DayButton`; see
   [Accessibility](/docs/accessibility).

@@ -6,7 +6,7 @@ import { PROJECT_NAME } from "#/config";
 const frontmatter = {
   title: "Dates & formats",
   description:
-    "Temporal, the temporal prop, value formats, subpath entry points, time zones, and locales.",
+    "Temporal, the temporal prop, value formats, subpath entry points, time zones and locales.",
   order: 13,
   section: "Guides",
 };
@@ -29,7 +29,7 @@ function DocContent() {
     <article>
       <Tags.Paragraph>
         Colander does its date math with the{" "}
-        <a href="https://tc39.es/proposal-temporal/docs/">Temporal API</a> —
+        <a href="https://tc39.es/proposal-temporal/docs/">Temporal API</a>,
         JavaScript's modern, immutable, time-zone-explicit date library. This
         page covers how to supply a Temporal implementation, how to choose what
         type your selected <em>values</em> are, and how time zones and locales
@@ -54,21 +54,21 @@ function DocContent() {
         <li>
           <a href="https://github.com/fullcalendar/temporal-polyfill">
             <code>temporal-polyfill</code>
-          </a>{" "}
-          — smaller (~20 kB min+gzip), production-oriented.
+          </a>
+          : smaller (~20 kB min+gzip), production-oriented.
         </li>
         <li>
           <a href="https://github.com/js-temporal/temporal-polyfill">
             <code>@js-temporal/polyfill</code>
-          </a>{" "}
-          — the champions' reference-quality polyfill.
+          </a>
+          : the champions' reference-quality polyfill.
         </li>
       </ul>
       <Tags.Paragraph>
         If <code>temporal</code> is omitted, the library falls back to the
         native <code>globalThis.Temporal</code> and throws a descriptive error
-        when neither exists. As runtimes ship Temporal natively, you delete the
-        polyfill and the prop — nothing else changes.
+        when neither exists. As runtimes ship Temporal natively, you can delete
+        the polyfill and the prop, and nothing else changes.
       </Tags.Paragraph>
       <Tags.Callout type="info">
         <Tags.Paragraph>
@@ -83,7 +83,7 @@ function DocContent() {
       <Tags.Paragraph>
         Internally the calendar always works in Temporal types. The{" "}
         <code>format</code> prop chooses the type of the values that cross the
-        boundary to <em>your</em> code — <code>value</code>,{" "}
+        boundary to <em>your</em> code: <code>value</code>,{" "}
         <code>defaultValue</code>, <code>min</code>, <code>max</code>, and the
         payloads of <code>onValueChange</code>:
       </Tags.Paragraph>
@@ -186,8 +186,8 @@ function DocContent() {
       </Tags.Heading>
       <Tags.Paragraph>
         The main entry point types values with a generic parameter. If you'd
-        rather have the types pre-narrowed — and skip passing{" "}
-        <code>format</code> — import from a format subpath:
+        rather have the types pre-narrowed, so you can skip passing{" "}
+        <code>format</code>, import from a format subpath:
       </Tags.Paragraph>
       <Tags.CodeBlock data-language="tsx">
         {
@@ -218,8 +218,8 @@ function DocContent() {
       </Tags.CodeBlock>
       <Tags.Paragraph>
         Bounds restrict <em>selection</em>. Whether users can still scroll the
-        view past them is the per-view <code>outOfRangeBehavior</code> prop —
-        see <a href="/docs/month-view">MonthView</a> and{" "}
+        view past them is the per-view <code>outOfRangeBehavior</code> prop. See{" "}
+        <a href="/docs/month-view">MonthView</a> and{" "}
         <a href="/docs/weeks-view">WeeksView</a>.
       </Tags.Paragraph>
       <Tags.Heading level={2} id="time-zones">
@@ -245,8 +245,8 @@ function DocContent() {
         </li>
       </ul>
       <Tags.Paragraph>
-        Plain formats like <code>PlainDate</code> are zone-independent by nature
-        — selecting June 20 means June 20, no matter where the user is. That's
+        Plain formats like <code>PlainDate</code> are zone-independent:
+        selecting June 20 means June 20, no matter where the user is. That is
         most of the reason to prefer them.
       </Tags.Paragraph>
       <Tags.Heading level={2} id="locale-and-week-start">
@@ -256,7 +256,8 @@ function DocContent() {
         <code>locale</code> (BCP 47, default <code>"en-US"</code>) localizes
         weekday headers, month/year labels, and day <code>aria-label</code>s via{" "}
         <code>Intl.DateTimeFormat</code>. It does <strong>not</strong> change
-        the week's first day — that's explicit, so it never surprises you:
+        the week's first day. That setting is explicit, so it never surprises
+        you:
       </Tags.Paragraph>
       <Tags.CodeBlock data-language="tsx">
         {
@@ -274,7 +275,7 @@ function DocContent() {
       </Tags.Heading>
       <Tags.Paragraph>
         For formatted output inside the calendar, use the built-in string
-        components — they read the calendar's <code>locale</code> and accept{" "}
+        components. They read the calendar's <code>locale</code> and accept{" "}
         <code>Intl.DateTimeFormat</code> options:
       </Tags.Paragraph>
       <Tags.CodeBlock data-language="tsx">

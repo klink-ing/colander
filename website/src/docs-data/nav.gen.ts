@@ -38,7 +38,7 @@ export const docEntries = [
     frontmatter: {
       title: "Composition",
       description:
-        "How Colander components fit together — templates, the render prop, and building your own parts.",
+        "How Colander components fit together: templates, the render prop and building your own parts.",
       order: 10,
       section: "Guides",
     },
@@ -48,7 +48,7 @@ export const docEntries = [
     frontmatter: {
       title: "Styling",
       description:
-        "Style Colander with plain CSS, Tailwind, or any tool — via data attributes and the render prop.",
+        "Style Colander with plain CSS, Tailwind or any other tool, using data attributes and the render prop.",
       order: 11,
       section: "Guides",
     },
@@ -58,7 +58,7 @@ export const docEntries = [
     frontmatter: {
       title: "Selection modes",
       description:
-        "Single, multiple, and range selection — controlled and uncontrolled — plus range previews and drag handles.",
+        "Single, multiple and range selection, controlled and uncontrolled, plus range previews and drag handles.",
       order: 12,
       section: "Guides",
     },
@@ -68,7 +68,7 @@ export const docEntries = [
     frontmatter: {
       title: "Dates & formats",
       description:
-        "Temporal, the temporal prop, value formats, subpath entry points, time zones, and locales.",
+        "Temporal, the temporal prop, value formats, subpath entry points, time zones and locales.",
       order: 13,
       section: "Guides",
     },
@@ -78,7 +78,7 @@ export const docEntries = [
     frontmatter: {
       title: "CalendarProvider",
       description:
-        "Manages shared state across calendar views — selection, bounds, locale, and more.",
+        "Manages shared state across calendar views: selection, bounds, locale and more.",
       order: 20,
       section: "Components",
     },

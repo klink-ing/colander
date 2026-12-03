@@ -6,7 +6,7 @@ import { PROJECT_NAME } from "#/config";
 const frontmatter = {
   title: "CalendarProvider",
   description:
-    "Manages shared state across calendar views — selection, bounds, locale, and more.",
+    "Manages shared state across calendar views: selection, bounds, locale and more.",
   order: 20,
   section: "Components",
 };
@@ -31,8 +31,8 @@ function DocContent() {
         <code>CalendarProvider</code> is the state root of every calendar. It
         owns the selection (in all{" "}
         <a href="/docs/selection-modes">three modes</a>), resolves configuration
-        — bounds, time zone, locale, week start, the{" "}
-        <a href="/docs/dates-and-formats">Temporal implementation</a> — and
+        (bounds, time zone, locale, week start, the{" "}
+        <a href="/docs/dates-and-formats">Temporal implementation</a>), and
         shares everything with its descendants through context. It renders no
         DOM of its own.
       </Tags.Paragraph>
@@ -53,13 +53,13 @@ function DocContent() {
         <li>
           <strong>Components outside the view need calendar state.</strong>{" "}
           Anything using <code>useCalendarStable()</code> /{" "}
-          <code>useCalendarState()</code> must live under the provider — a
-          selection summary, preset-range buttons, a clear button.
+          <code>useCalendarState()</code> must live under the provider, for
+          example a selection summary, preset-range buttons or a clear button.
         </li>
         <li>
           <strong>Two views should share one selection.</strong> Render both
-          roots under a single provider — for example a month grid next to a
-          scrolling weeks strip, always in sync:
+          roots under a single provider, for example a month grid next to a
+          scrolling weeks strip that stay in sync:
         </li>
       </ul>
       <Tags.CodeBlock data-language="tsx">
@@ -76,7 +76,7 @@ function DocContent() {
       <Tags.Callout type="warning">
         <Tags.Paragraph>
           Don't nest a <code>MonthView</code>/<code>WeeksView</code>{" "}
-          <em>wrapper</em> inside a <code>CalendarProvider</code> — the wrapper
+          <em>wrapper</em> inside a <code>CalendarProvider</code>. The wrapper
           creates its own provider, which would shadow yours. Inside an explicit
           provider, always use <code>MonthView.Root</code> /{" "}
           <code>WeeksView.Root</code>.
@@ -87,31 +87,31 @@ function DocContent() {
       </Tags.Heading>
       <ul>
         <li>
-          <strong>Selection</strong> — single / range / multiple, controlled or
+          <strong>Selection</strong>: single, range or multiple, controlled or
           uncontrolled, exposed in your configured value{" "}
           <a href="/docs/dates-and-formats">format</a>.
         </li>
         <li>
-          <strong>Constraints</strong> — <code>min</code>, <code>max</code>,{" "}
+          <strong>Constraints</strong>: <code>min</code>, <code>max</code>,{" "}
           <code>isDateDisabled</code>, <code>disabled</code>,{" "}
           <code>readOnly</code>.
         </li>
         <li>
-          <strong>Range behavior</strong> — <code>rangeMode</code>,{" "}
+          <strong>Range behavior</strong>: <code>rangeMode</code>,{" "}
           <code>preventRangeReversal</code>, the hover preview and{" "}
           <code>previewRange</code> override.
         </li>
         <li>
-          <strong>Environment</strong> — <code>temporal</code>,{" "}
+          <strong>Environment</strong>: <code>temporal</code>,{" "}
           <code>timeZone</code>, <code>locale</code>, <code>weekStartDay</code>.
         </li>
       </ul>
       <Tags.Paragraph>
-        What it does <em>not</em> manage: focus, keyboard navigation, and which
-        month/weeks are visible — those belong to the view roots (
+        It does <em>not</em> manage focus, keyboard navigation, or which months
+        or weeks are visible. Those belong to the view roots (
         <a href="/docs/month-view">MonthView</a>,{" "}
-        <a href="/docs/weeks-view">WeeksView</a>), which is why the provider
-        alone renders nothing interactive.
+        <a href="/docs/weeks-view">WeeksView</a>), so the provider alone renders
+        nothing interactive.
       </Tags.Paragraph>
       <Tags.Heading level={2} id="reading-state-with-hooks">
         Reading state with hooks
@@ -122,14 +122,15 @@ function DocContent() {
       </Tags.Paragraph>
       <ul>
         <li>
-          <code>useCalendarStable()</code> — configuration and stable callbacks
-          (<code>onSelect</code>, <code>setRange</code>,{" "}
+          <code>useCalendarStable()</code>: configuration and stable callbacks (
+          <code>onSelect</code>, <code>setRange</code>,{" "}
           <code>selectionMode</code>, <code>minValue</code>,{" "}
           <code>maxValue</code>, <code>temporal</code>, <code>locale</code>,{" "}
-          <code>timeZone</code>, …). Doesn't change during normal interaction.
+          <code>timeZone</code>, …). It doesn't change during normal
+          interaction.
         </li>
         <li>
-          <code>useCalendarState()</code> — the live values (
+          <code>useCalendarState()</code>: the live values (
           <code>selected</code>, <code>selectedDates</code>,{" "}
           <code>rangeStart</code>, <code>rangeEnd</code>,{" "}
           <code>hoveredDate</code>, <code>previewStart</code>,{" "}

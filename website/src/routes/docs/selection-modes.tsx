@@ -6,7 +6,7 @@ import { PROJECT_NAME } from "#/config";
 const frontmatter = {
   title: "Selection modes",
   description:
-    "Single, multiple, and range selection — controlled and uncontrolled — plus range previews and drag handles.",
+    "Single, multiple and range selection, controlled and uncontrolled, plus range previews and drag handles.",
   order: 12,
   section: "Guides",
 };
@@ -44,16 +44,16 @@ function DocContent() {
       </Tags.Paragraph>
       <ul>
         <li>
-          <strong>Uncontrolled</strong> — <em>omit</em> <code>value</code>{" "}
+          <strong>Uncontrolled</strong>: <em>omit</em> <code>value</code>{" "}
           entirely and optionally seed with <code>defaultValue</code>. The
           calendar manages its own state; <code>onValueChange</code> still
           reports every change.
         </li>
         <li>
-          <strong>Controlled</strong> — pass <code>value</code> and keep it
+          <strong>Controlled</strong>: pass <code>value</code> and keep it
           updated from <code>onValueChange</code>. Pass{" "}
           <code>{"value={null}"}</code> (or <code>[]</code> in multiple mode) to
-          clear the selection — don't pass <code>{"value={undefined}"}</code>,
+          clear the selection. Don't pass <code>{"value={undefined}"}</code>,
           which means "uncontrolled".
         </li>
       </ul>
@@ -101,15 +101,15 @@ function DocContent() {
       <Tags.Paragraph>
         Style ranges with the <code>data-in-range</code> /{" "}
         <code>data-range-start</code> / <code>data-range-end</code> attributes
-        on day cells, or with the <code>RangeSelected</code> overlay — both
+        on day cells, or with the <code>RangeSelected</code> overlay, both
         covered in <a href="/docs/styling">Styling</a>.
       </Tags.Paragraph>
       <Tags.Heading level={3} id="clicking-inside-an-existing-range-">
         Clicking inside an existing range: <code>rangeMode</code>
       </Tags.Heading>
       <Tags.Paragraph>
-        Once a full range exists, what should the next click do?{" "}
-        <code>rangeMode</code> makes that policy explicit:
+        <code>rangeMode</code> sets what the next click does once a full range
+        exists:
       </Tags.Paragraph>
       <table>
         <thead>
@@ -172,8 +172,8 @@ function DocContent() {
         If the user picks an end date <em>before</em> the start date, the range
         is auto-sorted by default (select June 20 then June 10 → June 10–20).
         Set <code>preventRangeReversal</code> to instead collapse reversed picks
-        to a single-day range — useful when "backwards" selection is likely a
-        mistake in your UX.
+        to a single-day range, which helps when "backwards" selection is likely
+        a mistake in your UX.
       </Tags.Paragraph>
       <Tags.Heading level={3} id="the-hover-preview">
         The hover preview
@@ -181,7 +181,7 @@ function DocContent() {
       <Tags.Paragraph>
         While a range is in progress (and when hovering with{" "}
         <code>rangeMode</code> policies that would move a boundary), the
-        provider computes a <strong>preview range</strong> — the range that{" "}
+        provider computes a <strong>preview range</strong>: the range that{" "}
         <em>would</em> be committed if the user clicked the hovered day. It
         surfaces in three places:
       </Tags.Paragraph>
@@ -204,7 +204,7 @@ function DocContent() {
       </Tags.Paragraph>
       <Tags.Paragraph>
         You can also take the preview over entirely with the{" "}
-        <code>previewRange</code> prop — pass a <code>DateRange</code> to
+        <code>previewRange</code> prop: pass a <code>DateRange</code> to
         display, or <code>null</code> to hide it. This is how you'd preview a
         range from an external input (e.g. "next weekend" buttons above the
         calendar).
@@ -230,10 +230,10 @@ function DocContent() {
       </Tags.Heading>
       <Tags.Paragraph>
         <code>RangeStartDragHandle</code> and <code>RangeEndDragHandle</code>{" "}
-        render grab affordances inside day buttons at the range boundaries,
-        letting users drag either end of a committed range. Place them inside{" "}
-        <code>DayButton</code> (via children or <code>render</code>); they
-        position themselves only on the boundary days and stay{" "}
+        render grab affordances inside day buttons at the range boundaries.
+        Users can drag either end of a committed range with them. Place them
+        inside <code>DayButton</code> (via children or <code>render</code>);
+        they position themselves only on the boundary days and stay{" "}
         <code>aria-hidden</code> elsewhere:
       </Tags.Paragraph>
       <Tags.CodeBlock data-language="tsx">
@@ -242,9 +242,9 @@ function DocContent() {
         }
       </Tags.CodeBlock>
       <Tags.Paragraph>
-        Dragging is a pointer enhancement — every range edit remains possible by
-        click and keyboard (see <a href="/docs/accessibility">Accessibility</a>
-        ).
+        Dragging is a pointer enhancement, and every range edit remains possible
+        by click and keyboard (see{" "}
+        <a href="/docs/accessibility">Accessibility</a>).
       </Tags.Paragraph>
       <Tags.Heading level={2} id="restricting-selectable-dates">
         Restricting selectable dates
@@ -254,12 +254,12 @@ function DocContent() {
       </Tags.Paragraph>
       <ul>
         <li>
-          <code>min</code> / <code>max</code> — bounds in your configured value
+          <code>min</code> / <code>max</code>: bounds in your configured value
           format; days outside are disabled and keyboard focus is clamped to
           them.
         </li>
         <li>
-          <code>isDateDisabled</code> — a predicate for irregular rules
+          <code>isDateDisabled</code>: a predicate for irregular rules
           (weekends, blackout dates):
         </li>
       </ul>
@@ -270,14 +270,14 @@ function DocContent() {
       </Tags.CodeBlock>
       <ul>
         <li>
-          <code>disabled</code> / <code>readOnly</code> — disable the whole
+          <code>disabled</code> / <code>readOnly</code>: disable the whole
           calendar, or allow browsing but not selecting.
         </li>
       </ul>
       <Tags.Paragraph>
-        Note that <code>min</code>/<code>max</code> restrict <em>selection</em>;
-        whether the user can still <em>navigate</em> past them is a per-view
-        choice via <code>outOfRangeBehavior</code> — see{" "}
+        <code>min</code>/<code>max</code> restrict <em>selection</em>. Whether
+        the user can still <em>navigate</em> past them is a per-view choice via{" "}
+        <code>outOfRangeBehavior</code>; see{" "}
         <a href="/docs/month-view">MonthView</a> and{" "}
         <a href="/docs/weeks-view">WeeksView</a>.
       </Tags.Paragraph>
@@ -287,8 +287,8 @@ function DocContent() {
       <Tags.Paragraph>
         If <code>selectionMode</code> changes while the calendar is mounted
         (e.g. a "range" toggle in your UI), an uncontrolled calendar truncates
-        its state sensibly (range → its start date, etc.) and reports the change
-        through <code>onValueChange</code>. A controlled calendar leaves
+        its state (a range becomes its start date, and so on) and reports the
+        change through <code>onValueChange</code>. A controlled calendar leaves
         reconciling <code>value</code> to you.
       </Tags.Paragraph>
     </article>

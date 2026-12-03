@@ -30,10 +30,10 @@ function DocContent() {
       <Tags.Paragraph>
         <code>WeeksView</code> renders a fixed-height{" "}
         <strong>window of week rows</strong> that scrolls continuously through
-        the calendar — no page flips, no month boundaries. It's the layout
-        behind agenda-style mini calendars (think Google Calendar's sidebar):
-        June's last week and July's first week can sit next to each other in the
-        same view.
+        the calendar, with no page flips and no month boundaries. It's the
+        layout behind agenda-style mini calendars (think Google Calendar's
+        sidebar): June's last week and July's first week can sit next to each
+        other in the same view.
       </Tags.Paragraph>
       <Tags.Paragraph>
         Compared to <a href="/docs/month-view">MonthView</a>:
@@ -76,7 +76,7 @@ function DocContent() {
         </tbody>
       </table>
       <Tags.Paragraph>
-        Both views share the same grid parts, selection model, and provider —
+        Both views share the same grid parts, selection model, and provider, so
         switching between them is mostly a matter of swapping the root and
         navigation.
       </Tags.Paragraph>
@@ -89,15 +89,15 @@ function DocContent() {
           <strong>
             <code>weekCount</code>
           </strong>{" "}
-          (required) — how many week rows are visible.
+          (required): how many week rows are visible.
         </li>
         <li>
           <strong>
             <code>firstWeek</code> / <code>defaultFirstWeek</code> /{" "}
             <code>onFirstWeekChange</code>
-          </strong>{" "}
-          — the controlled / uncontrolled first visible week. Any date-like
-          value works — a <code>FirstWeekSpec</code> is resolved to the
+          </strong>
+          : the controlled / uncontrolled first visible week. Any date-like
+          value works; a <code>FirstWeekSpec</code> is resolved to the
           containing week and snapped to <code>weekStartDay</code>:
         </li>
       </ul>
@@ -110,13 +110,13 @@ function DocContent() {
         <li>
           <strong>
             <code>onWindowChange</code>
-          </strong>{" "}
-          — fires with a <code>WindowInfo</code> snapshot whenever the window
+          </strong>
+          : fires with a <code>WindowInfo</code> snapshot whenever the window
           moves: <code>windowStart</code>/<code>windowEnd</code>, day and week
           counts, how many of those are enabled, and the{" "}
-          <code>visibleMonths</code> list — handy for rendering a "Jun – Jul
-          2026" heading (see the example above, which reads the same data from{" "}
-          <code>useWeeksViewState().windowInfo</code>).
+          <code>visibleMonths</code> list. It is handy for rendering a "Jun –
+          Jul 2026" heading (see the example above, which reads the same data
+          from <code>useWeeksViewState().windowInfo</code>).
         </li>
       </ul>
       <Tags.Heading level={2} id="scrolling">
@@ -131,7 +131,7 @@ function DocContent() {
           <strong>
             <code>scrollBy</code>
           </strong>{" "}
-          decides the step — <code>"row"</code> (one week, default) or{" "}
+          decides the step: <code>"row"</code> (one week, default) or{" "}
           <code>"page"</code> (a full <code>weekCount</code>).
         </li>
         <li>
@@ -142,11 +142,11 @@ function DocContent() {
         </li>
         <li>
           Keyboard: arrowing or paging focus past the window edge scrolls it
-          automatically (unless a <code>stop</code> bound refuses the move — see
+          automatically (unless a <code>stop</code> bound blocks the move; see
           below).
         </li>
         <li>
-          <strong>Imperative scrolling</strong> — <code>WeeksView</code> (and{" "}
+          <strong>Imperative scrolling</strong>: <code>WeeksView</code> (and{" "}
           <code>WeeksView.Root</code>) forwards a ref with a{" "}
           <code>{"scrollToWeek(target, { snap })"}</code> handle:
         </li>
@@ -159,8 +159,8 @@ function DocContent() {
       <Tags.Paragraph>
         <code>snap</code> positions the target within the window:{" "}
         <code>"start"</code> (default), <code>"center"</code>,{" "}
-        <code>"end"</code>, or <code>"nearest"</code> — which scrolls only if
-        the target is outside the window, choosing the closer edge.
+        <code>"end"</code>, or <code>"nearest"</code>, which scrolls only if the
+        target is outside the window, choosing the closer edge.
       </Tags.Paragraph>
       <Tags.Heading level={2} id="behavior-at-the-bounds">
         Behavior at the bounds
@@ -223,7 +223,7 @@ function DocContent() {
         everywhere, not just on the buttons: at the edge,{" "}
         <code>PrevWeeksButton</code>/<code>NextWeeksButton</code> disable, and{" "}
         <code>goNext</code>/<code>goPrev</code>, <code>scrollToWeek</code>, and
-        keyboard paging all refuse the move.
+        keyboard paging all stop at the edge.
       </Tags.Paragraph>
       <Tags.Paragraph>
         When the window has shrunk, navigation works from the rows actually
@@ -239,7 +239,7 @@ function DocContent() {
       <Tags.Paragraph>
         <code>"snap"</code> and <code>"snap-shrink"</code> only differ when the
         selectable range spans <em>fewer</em> weeks than <code>weekCount</code>:
-        snapping can pin only one edge, so the window overhangs the other —{" "}
+        snapping can pin only one edge, so the window overhangs the other.{" "}
         <code>"snap"</code> keeps the full height (padding with disabled rows)
         while <code>"snap-shrink"</code> trims to just the in-range weeks. With{" "}
         <code>weekCount: 6</code> and bounds spanning 2 weeks,{" "}
@@ -251,10 +251,10 @@ function DocContent() {
       </Tags.Heading>
       <Tags.Paragraph>
         Because months flow into each other, <code>MonthSeparator</code> parts
-        let you mark where a new month begins inside the grid — a border above
-        its first week, a rotated month label in a side column, however you
-        like. <code>MonthSeparatorRow</code> repeats for each month whose first
-        day is in view and exposes layout state (<code>firstDayColumn</code>,{" "}
+        let you mark where a new month begins inside the grid, for example with
+        a border above its first week or a rotated month label in a side column.{" "}
+        <code>MonthSeparatorRow</code> repeats for each month whose first day is
+        in view and exposes layout state (<code>firstDayColumn</code>,{" "}
         <code>firstDayVisible</code>, <code>gridRowStart</code>,{" "}
         <code>fullWeeksVisibleAfter</code>) via its <code>render</code> prop,
         with <code>MonthSeparatorMonth</code> / <code>MonthSeparatorYear</code>{" "}
@@ -267,7 +267,7 @@ function DocContent() {
       </Tags.CodeBlock>
       <Tags.Paragraph>
         Like the range overlays, separators assume a CSS-grid layout on{" "}
-        <code>Grid</code> — see <a href="/docs/styling">Styling</a> and the{" "}
+        <code>Grid</code>. See <a href="/docs/styling">Styling</a> and the{" "}
         <a href="/demo">demo</a> source for a complete implementation.
       </Tags.Paragraph>
       <Tags.Heading level={2} id="week-numbers">
@@ -302,9 +302,9 @@ function DocContent() {
       </Tags.Heading>
       <Tags.Paragraph>
         Inside a <code>WeeksView</code>, <code>useWeeksViewStable()</code> and{" "}
-        <code>useWeeksViewState()</code> expose the view's context — including{" "}
+        <code>useWeeksViewState()</code> expose the view's context, including{" "}
         <code>windowInfo</code> and the <code>scrollToWeek</code>/
-        <code>goNext</code>/<code>goPrev</code> actions — for custom components.
+        <code>goNext</code>/<code>goPrev</code> actions, for custom components.
       </Tags.Paragraph>
     </article>
   );

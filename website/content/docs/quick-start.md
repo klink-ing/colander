@@ -13,8 +13,8 @@ Install {% $packageName %} and a Temporal polyfill in your React project:
 
 {% install-cmd /%}
 
-{% $projectName %} has three peer dependencies — `react`, `react-dom` (18+), and
-`@base-ui/react` — which your package manager installs automatically. The Temporal polyfill
+{% $projectName %} has three peer dependencies (`react`, `react-dom` 18+, and
+`@base-ui/react`), which your package manager installs automatically. The Temporal polyfill
 is explicit on purpose: the library doesn't bundle one, so you control which implementation
 you ship (see [Dates &amp; formats](/docs/dates-and-formats) for the options).
 
@@ -45,23 +45,23 @@ the calendar's actual structure. Here is a complete single-month calendar with n
 
 A quick tour of the parts:
 
-- **`MonthView`** — the all-in-one root. It owns selection state and month navigation, and
-  reports selection through `onValueChange`. (Under the hood it composes a
-  [CalendarProvider](/docs/calendar-provider) with a `MonthView.Root` — you can also use
-  those two directly when you need more control.)
-- **`PrevMonthButton` / `NextMonthButton`** — `<button>`s that page the visible month and
+- **`MonthView`**: the all-in-one root. It owns selection state and month navigation, and
+  reports selection through `onValueChange`. Internally it composes a
+  [CalendarProvider](/docs/calendar-provider) with a `MonthView.Root`, and you can use
+  those two directly when you need more control.
+- **`PrevMonthButton` / `NextMonthButton`**: `<button>`s that page the visible month and
   disable themselves at your `min`/`max` bounds.
-- **`MonthYearString`** — a localized "June 2026" label, wired to the grid via
+- **`MonthYearString`**: a localized "June 2026" label, wired to the grid via
   `aria-labelledby` and announced politely when the month changes.
-- **`Grid`, `GridHeader`, `GridHeaderCell`, `GridBody`** — the grid that renders the
-  view's days. A single
-  `GridHeaderCell` with no `index` renders all seven localized weekday headers.
-- **`WeekTemplate` / `DayCellTemplate` / `DayButton`** — _templates_: you write one row,
-  one cell, and one button, and the library stamps them out for every week and day in view.
+- **`Grid`, `GridHeader`, `GridHeaderCell`, `GridBody`**: the grid that renders the
+  view's days. A single `GridHeaderCell` with no `index` renders all seven localized
+  weekday headers.
+- **`WeekTemplate` / `DayCellTemplate` / `DayButton`**: _templates_. You write one row,
+  one cell and one button, and the library stamps them out for every week and day in view.
 
 ## Read the selection
 
-`onValueChange` receives the new value in your configured format — a
+`onValueChange` receives the new value in your configured format, a
 `Temporal.PlainDate | null` by default:
 
 ```tsx
@@ -78,12 +78,12 @@ function BookingForm() {
 ```
 
 The example above is _uncontrolled_ (the calendar keeps its own state). To control it, pass
-`value` and update it from `onValueChange` — see
+`value` and update it from `onValueChange`. See
 [Selection modes](/docs/selection-modes) for the full rules, plus range and multi-select.
 
 ## Style it
 
-Nothing you've rendered so far has any appearance — that's yours. Components accept
+Nothing you've rendered so far has any appearance; that part is yours. Components accept
 `className` like any element, and they expose their interaction state as `data-*`
 attributes, so most styling is plain CSS:
 
@@ -167,8 +167,8 @@ usage, and the `render` prop for cases where CSS alone isn't enough.
 
 ## Next steps
 
-- [Composition](/docs/composition) — the component tree, templates, and the `render` prop.
-- [Selection modes](/docs/selection-modes) — single, multiple, and range selection.
-- [Dates &amp; formats](/docs/dates-and-formats) — value formats, time zones, and locales.
-- [MonthView](/docs/month-view) and [WeeksView](/docs/weeks-view) — everything each view
+- [Composition](/docs/composition): the component tree, templates and the `render` prop.
+- [Selection modes](/docs/selection-modes): single, multiple and range selection.
+- [Dates &amp; formats](/docs/dates-and-formats): value formats, time zones and locales.
+- [MonthView](/docs/month-view) and [WeeksView](/docs/weeks-view): everything each view
   can do.

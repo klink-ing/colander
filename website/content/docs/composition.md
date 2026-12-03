@@ -1,6 +1,6 @@
 ---
 title: Composition
-description: How $projectName components fit together — templates, the render prop, and building your own parts.
+description: How $projectName components fit together: templates, the render prop and building your own parts.
 order: 10
 section: Guides
 ---
@@ -53,7 +53,7 @@ calendar's JSX to a dozen lines while letting you customize the one repeated uni
 </GridBody>
 ```
 
-Each instance receives its own state — `DayCellTemplate` and `DayButton` know their `date`,
+Each instance receives its own state: `DayCellTemplate` and `DayButton` know their `date`,
 `columnIndex`, and every selection flag for that specific day. You can also opt out of
 iteration: `DayCellTemplate date={someDate}` renders a single explicit cell, and
 `GridHeaderCell index={0}` renders just one weekday header.
@@ -61,7 +61,7 @@ iteration: `DayCellTemplate date={someDate}` renders a single explicit cell, and
 ## Convenience wrappers vs. explicit provider
 
 `MonthView` and `WeeksView` fold a `CalendarProvider` and the corresponding `.Root` into
-one component — ideal for the common case:
+one component, which suits the common case:
 
 ```tsx
 <MonthView temporal={Temporal} selectionMode="range">
@@ -69,8 +69,8 @@ one component — ideal for the common case:
 </MonthView>
 ```
 
-Use the explicit form when you need to place the provider yourself — for example, to share
-one selection between two views, or to read calendar state from components that live
+Use the explicit form when you need to place the provider yourself, for example to share
+one selection between two views or to read calendar state from components that live
 outside the view:
 
 ```tsx
@@ -80,7 +80,7 @@ outside the view:
 </CalendarProvider>
 ```
 
-Both forms accept the same props; the wrapper simply forwards view props to `.Root` and
+Both forms accept the same props; the wrapper forwards view props to `.Root` and
 everything else to the provider.
 
 ## The render prop
@@ -103,7 +103,7 @@ object, and return the element you want:
 
 Rules of thumb:
 
-- **Always spread `props`** onto your element — they carry the event handlers, ARIA
+- **Always spread `props`** onto your element. They carry the event handlers, ARIA
   attributes, and `data-*` state the library manages.
 - **`state` is read-only and fully typed** per component (`DayButtonState`,
   `WeekTemplateState`, `RangeSelectedState`, …). Every state also includes `state.root`
@@ -116,14 +116,14 @@ Rules of thumb:
 
 When the shipped parts aren't enough, use the same hooks and contexts they're built from:
 
-- `useCalendarStable()` — stable config and actions: `onSelect(date)`,
+- `useCalendarStable()`: stable config and actions: `onSelect(date)`,
   `setRange(start, end)`, `selectionMode`, `minValue`/`maxValue`, `temporal`, `locale`,
   `timeZone`, `weekStartDay`, and `today()` (today's date in `timeZone`).
-- `useCalendarState()` — live selection state: `selected`, `selectedDates`,
+- `useCalendarState()`: live selection state: `selected`, `selectedDates`,
   `rangeStart`/`rangeEnd`, `hoveredDate`, `previewStart`/`previewEnd`.
-- `useMonthViewState()` / `useWeeksViewState()` — view state: the visible month data
+- `useMonthViewState()` / `useWeeksViewState()`: view state: the visible month data
   (`allMonths`) or the weeks window (`windowInfo`).
-- `DayCellDataContext` / `GridContext` — inside a cell, the cell's `date` and the grid's
+- `DayCellDataContext` / `GridContext`: inside a cell, the cell's `date` and the grid's
   `orientation`.
 
 For example, a footer that shows the current selection:

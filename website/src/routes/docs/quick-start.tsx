@@ -40,9 +40,9 @@ function DocContent() {
       </Tags.Paragraph>
       <Tags.InstallCmd />
       <Tags.Paragraph>
-        Colander has three peer dependencies — <code>react</code>,{" "}
-        <code>react-dom</code> (18+), and <code>@base-ui/react</code> — which
-        your package manager installs automatically. The Temporal polyfill is
+        Colander has three peer dependencies (<code>react</code>,{" "}
+        <code>react-dom</code> 18+, and <code>@base-ui/react</code>), which your
+        package manager installs automatically. The Temporal polyfill is
         explicit on purpose: the library doesn't bundle one, so you control
         which implementation you ship (see{" "}
         <a href="/docs/dates-and-formats">Dates & formats</a> for the options).
@@ -87,26 +87,25 @@ function DocContent() {
         <li>
           <strong>
             <code>MonthView</code>
-          </strong>{" "}
-          — the all-in-one root. It owns selection state and month navigation,
-          and reports selection through <code>onValueChange</code>. (Under the
-          hood it composes a{" "}
-          <a href="/docs/calendar-provider">CalendarProvider</a> with a{" "}
-          <code>MonthView.Root</code> — you can also use those two directly when
-          you need more control.)
+          </strong>
+          : the all-in-one root. It owns selection state and month navigation,
+          and reports selection through <code>onValueChange</code>. Internally
+          it composes a <a href="/docs/calendar-provider">CalendarProvider</a>{" "}
+          with a <code>MonthView.Root</code>, and you can use those two directly
+          when you need more control.
         </li>
         <li>
           <strong>
             <code>PrevMonthButton</code> / <code>NextMonthButton</code>
-          </strong>{" "}
-          — <code>{"<button>"}</code>s that page the visible month and disable
+          </strong>
+          : <code>{"<button>"}</code>s that page the visible month and disable
           themselves at your <code>min</code>/<code>max</code> bounds.
         </li>
         <li>
           <strong>
             <code>MonthYearString</code>
-          </strong>{" "}
-          — a localized "June 2026" label, wired to the grid via{" "}
+          </strong>
+          : a localized "June 2026" label, wired to the grid via{" "}
           <code>aria-labelledby</code> and announced politely when the month
           changes.
         </li>
@@ -114,8 +113,8 @@ function DocContent() {
           <strong>
             <code>Grid</code>, <code>GridHeader</code>,{" "}
             <code>GridHeaderCell</code>, <code>GridBody</code>
-          </strong>{" "}
-          — the grid that renders the view's days. A single{" "}
+          </strong>
+          : the grid that renders the view's days. A single{" "}
           <code>GridHeaderCell</code> with no <code>index</code> renders all
           seven localized weekday headers.
         </li>
@@ -123,8 +122,8 @@ function DocContent() {
           <strong>
             <code>WeekTemplate</code> / <code>DayCellTemplate</code> /{" "}
             <code>DayButton</code>
-          </strong>{" "}
-          — <em>templates</em>: you write one row, one cell, and one button, and
+          </strong>
+          : <em>templates</em>. You write one row, one cell and one button, and
           the library stamps them out for every week and day in view.
         </li>
       </ul>
@@ -133,7 +132,7 @@ function DocContent() {
       </Tags.Heading>
       <Tags.Paragraph>
         <code>onValueChange</code> receives the new value in your configured
-        format — a <code>Temporal.PlainDate | null</code> by default:
+        format, a <code>Temporal.PlainDate | null</code> by default:
       </Tags.Paragraph>
       <Tags.CodeBlock data-language="tsx">
         {
@@ -143,7 +142,7 @@ function DocContent() {
       <Tags.Paragraph>
         The example above is <em>uncontrolled</em> (the calendar keeps its own
         state). To control it, pass <code>value</code> and update it from{" "}
-        <code>onValueChange</code> — see{" "}
+        <code>onValueChange</code>. See{" "}
         <a href="/docs/selection-modes">Selection modes</a> for the full rules,
         plus range and multi-select.
       </Tags.Paragraph>
@@ -151,7 +150,7 @@ function DocContent() {
         Style it
       </Tags.Heading>
       <Tags.Paragraph>
-        Nothing you've rendered so far has any appearance — that's yours.
+        Nothing you've rendered so far has any appearance; that part is yours.
         Components accept <code>className</code> like any element, and they
         expose their interaction state as <code>data-*</code> attributes, so
         most styling is plain CSS:
@@ -171,21 +170,20 @@ function DocContent() {
       </Tags.Heading>
       <ul>
         <li>
-          <a href="/docs/composition">Composition</a> — the component tree,
-          templates, and the <code>render</code> prop.
+          <a href="/docs/composition">Composition</a>: the component tree,
+          templates and the <code>render</code> prop.
         </li>
         <li>
-          <a href="/docs/selection-modes">Selection modes</a> — single,
-          multiple, and range selection.
+          <a href="/docs/selection-modes">Selection modes</a>: single, multiple
+          and range selection.
         </li>
         <li>
-          <a href="/docs/dates-and-formats">Dates & formats</a> — value formats,
-          time zones, and locales.
+          <a href="/docs/dates-and-formats">Dates & formats</a>: value formats,
+          time zones and locales.
         </li>
         <li>
           <a href="/docs/month-view">MonthView</a> and{" "}
-          <a href="/docs/weeks-view">WeeksView</a> — everything each view can
-          do.
+          <a href="/docs/weeks-view">WeeksView</a>: everything each view can do.
         </li>
       </ul>
     </article>

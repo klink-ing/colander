@@ -34,7 +34,7 @@ function DocContent() {
         </a>{" "}
         for calendars, so the markup you compose is accessible before you write
         a line of ARIA yourself. This page describes what the library does for
-        you — and the few things left in your hands.
+        you and the few things it leaves to you.
       </Tags.Paragraph>
       <Tags.Heading level={2} id="keyboard-interactions">
         Keyboard interactions
@@ -90,8 +90,8 @@ function DocContent() {
         </tbody>
       </table>
       <Tags.Paragraph>
-        Movement is clamped to your <code>min</code>/<code>max</code> bounds —
-        focus stops at the boundary instead of escaping the selectable window.
+        Movement is clamped to your <code>min</code>/<code>max</code> bounds:
+        focus stops at the boundary instead of leaving the selectable window.
         When focus crosses a month boundary, the view follows automatically
         (MonthView pages; WeeksView scrolls its window).
       </Tags.Paragraph>
@@ -111,7 +111,7 @@ function DocContent() {
       </Tags.Paragraph>
       <Tags.Paragraph>
         Pass <code>autoFocus</code> to <code>Grid</code> to move DOM focus into
-        the grid when it mounts — useful when the calendar opens inside a
+        the grid when it mounts, which helps when the calendar opens inside a
         popover:
       </Tags.Paragraph>
       <Tags.CodeBlock data-language="tsx">
@@ -139,9 +139,9 @@ function DocContent() {
         </li>
         <li>
           When you render a <code>MonthYearString</code>, the grid is
-          automatically linked to it with <code>aria-labelledby</code>, giving
-          screen-reader users the "June 2026" context. Without one, the grid
-          falls back to <code>aria-label="Calendar"</code>.
+          automatically linked to it with <code>aria-labelledby</code>, so
+          screen-reader users hear the "June 2026" context. Without one, the
+          grid falls back to <code>aria-label="Calendar"</code>.
         </li>
         <li>
           <code>MonthYearString</code>, <code>DateString</code>, and{" "}
@@ -174,10 +174,9 @@ function DocContent() {
         pointer affordances layered on top of the keyboard-accessible selection
         model. They expose <code>aria-roledescription="drag handle"</code>, a
         label for the boundary they control, and <code>aria-valuetext</code>{" "}
-        with the current date — and they are <code>aria-hidden</code> while
-        inactive. Because every range operation can also be performed by
-        clicking or with the keyboard, dragging is an enhancement, not a
-        requirement.
+        with the current date, and they are <code>aria-hidden</code> while
+        inactive. Every range operation can also be done by clicking or with the
+        keyboard, so dragging is an optional extra.
       </Tags.Paragraph>
       <Tags.Heading level={2} id="localization">
         Localization
@@ -215,17 +214,19 @@ function DocContent() {
       <Tags.Heading level={2} id="your-responsibilities">
         Your responsibilities
       </Tags.Heading>
-      <Tags.Paragraph>Headless means a few things remain yours:</Tags.Paragraph>
+      <Tags.Paragraph>
+        Because the components are headless, these stay with you:
+      </Tags.Paragraph>
       <ul>
         <li>
           <strong>Visible focus.</strong> Style <code>:focus-visible</code> on{" "}
           <code>DayButton</code> (and the nav buttons) with a clearly visible
-          ring; the library manages <em>where</em> focus goes, you make it{" "}
-          <em>seen</em>.
+          ring. The library manages <em>where</em> focus goes; making it visible
+          is up to you.
         </li>
         <li>
           <strong>Color contrast.</strong> Selected, in-range, disabled, and
-          outside-month states are your colors — keep them WCAG-compliant, and
+          outside-month states are your colors. Keep them WCAG-compliant, and
           don't rely on color alone to convey selection.
         </li>
         <li>

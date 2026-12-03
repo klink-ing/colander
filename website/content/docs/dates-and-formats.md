@@ -1,12 +1,12 @@
 ---
 title: Dates & formats
-description: Temporal, the temporal prop, value formats, subpath entry points, time zones, and locales.
+description: Temporal, the temporal prop, value formats, subpath entry points, time zones and locales.
 order: 13
 section: Guides
 ---
 
 {% $projectName %} does its date math with the
-[Temporal API](https://tc39.es/proposal-temporal/docs/) — JavaScript's modern, immutable,
+[Temporal API](https://tc39.es/proposal-temporal/docs/), JavaScript's modern, immutable,
 time-zone-explicit date library. This page covers how to supply a Temporal implementation,
 how to choose what type your selected _values_ are, and how time zones and locales flow
 through the calendar.
@@ -24,14 +24,14 @@ import { Temporal } from "@js-temporal/polyfill";
 
 Two well-supported polyfills:
 
-- [`temporal-polyfill`](https://github.com/fullcalendar/temporal-polyfill) — smaller
+- [`temporal-polyfill`](https://github.com/fullcalendar/temporal-polyfill): smaller
   (~20 kB min+gzip), production-oriented.
-- [`@js-temporal/polyfill`](https://github.com/js-temporal/temporal-polyfill) — the
+- [`@js-temporal/polyfill`](https://github.com/js-temporal/temporal-polyfill): the
   champions' reference-quality polyfill.
 
 If `temporal` is omitted, the library falls back to the native `globalThis.Temporal` and
 throws a descriptive error when neither exists. As runtimes ship Temporal natively, you
-delete the polyfill and the prop — nothing else changes.
+can delete the polyfill and the prop, and nothing else changes.
 
 {% callout type="info" %}
 Whichever polyfill you choose, import it in **one place** and pass the same namespace to
@@ -41,7 +41,7 @@ every calendar. Temporal objects from different implementations shouldn't be mix
 ## The `format` prop
 
 Internally the calendar always works in Temporal types. The `format` prop chooses the type
-of the values that cross the boundary to _your_ code — `value`, `defaultValue`, `min`,
+of the values that cross the boundary to _your_ code: `value`, `defaultValue`, `min`,
 `max`, and the payloads of `onValueChange`:
 
 | `format`                  | Value type                | Use when                                                                          |
@@ -74,7 +74,7 @@ format, so component code stays uniform.
 ## Format-narrowed entry points
 
 The main entry point types values with a generic parameter. If you'd rather have the types
-pre-narrowed — and skip passing `format` — import from a format subpath:
+pre-narrowed, so you can skip passing `format`, import from a format subpath:
 
 ```tsx
 import {
@@ -106,7 +106,7 @@ is clamped to the bounds. `isDateDisabled` handles irregular rules and always re
 ```
 
 Bounds restrict _selection_. Whether users can still scroll the view past them is the
-per-view `outOfRangeBehavior` prop — see [MonthView](/docs/month-view) and
+per-view `outOfRangeBehavior` prop. See [MonthView](/docs/month-view) and
 [WeeksView](/docs/weeks-view).
 
 ## Time zones
@@ -119,14 +119,14 @@ per-view `outOfRangeBehavior` prop — see [MonthView](/docs/month-view) and
 - how partial or zoned values convert to grid days,
 - the zone of emitted `ZonedDateTime` values.
 
-Plain formats like `PlainDate` are zone-independent by nature — selecting June 20 means
-June 20, no matter where the user is. That's most of the reason to prefer them.
+Plain formats like `PlainDate` are zone-independent: selecting June 20 means
+June 20, no matter where the user is. That is most of the reason to prefer them.
 
 ## Locale and week start
 
 `locale` (BCP 47, default `"en-US"`) localizes weekday headers, month/year labels, and day
-`aria-label`s via `Intl.DateTimeFormat`. It does **not** change the week's first day —
-that's explicit, so it never surprises you:
+`aria-label`s via `Intl.DateTimeFormat`. It does **not** change the week's first day.
+That setting is explicit, so it never surprises you:
 
 ```tsx
 <MonthView temporal={Temporal} locale="fr-FR" weekStartDay={1}>
@@ -139,7 +139,7 @@ the grid column order, week-number calculations, and `Home`/`End` keyboard navig
 
 ## Displaying values
 
-For formatted output inside the calendar, use the built-in string components — they read
+For formatted output inside the calendar, use the built-in string components. They read
 the calendar's `locale` and accept `Intl.DateTimeFormat` options:
 
 ```tsx

@@ -1,13 +1,13 @@
 ---
 title: CalendarProvider
-description: Manages shared state across calendar views — selection, bounds, locale, and more.
+description: Manages shared state across calendar views: selection, bounds, locale and more.
 order: 20
 section: Components
 ---
 
 `CalendarProvider` is the state root of every calendar. It owns the selection (in all
-[three modes](/docs/selection-modes)), resolves configuration — bounds, time zone, locale,
-week start, the [Temporal implementation](/docs/dates-and-formats) — and shares everything
+[three modes](/docs/selection-modes)), resolves configuration (bounds, time zone, locale,
+week start, the [Temporal implementation](/docs/dates-and-formats)), and shares everything
 with its descendants through context. It renders no DOM of its own.
 
 ```tsx
@@ -30,10 +30,10 @@ The `MonthView` and `WeeksView` wrappers already include a `CalendarProvider`, s
 calendars never mention it. Reach for the explicit form when:
 
 - **Components outside the view need calendar state.** Anything using
-  `useCalendarStable()` / `useCalendarState()` must live under the provider — a selection
-  summary, preset-range buttons, a clear button.
-- **Two views should share one selection.** Render both roots under a single provider —
-  for example a month grid next to a scrolling weeks strip, always in sync:
+  `useCalendarStable()` / `useCalendarState()` must live under the provider, for example a selection
+  summary, preset-range buttons or a clear button.
+- **Two views should share one selection.** Render both roots under a single provider,
+  for example a month grid next to a scrolling weeks strip that stay in sync:
 
 ```tsx
 <CalendarProvider temporal={Temporal} selectionMode="range">
@@ -45,33 +45,33 @@ calendars never mention it. Reach for the explicit form when:
 - **You're building a custom view** from the grid primitives and hooks.
 
 {% callout type="warning" %}
-Don't nest a `MonthView`/`WeeksView` _wrapper_ inside a `CalendarProvider` — the wrapper
+Don't nest a `MonthView`/`WeeksView` _wrapper_ inside a `CalendarProvider`. The wrapper
 creates its own provider, which would shadow yours. Inside an explicit provider, always use
 `MonthView.Root` / `WeeksView.Root`.
 {% /callout %}
 
 ## What it manages
 
-- **Selection** — single / range / multiple, controlled or uncontrolled, exposed in your
+- **Selection**: single, range or multiple, controlled or uncontrolled, exposed in your
   configured value [format](/docs/dates-and-formats).
-- **Constraints** — `min`, `max`, `isDateDisabled`, `disabled`, `readOnly`.
-- **Range behavior** — `rangeMode`, `preventRangeReversal`, the hover preview and
+- **Constraints**: `min`, `max`, `isDateDisabled`, `disabled`, `readOnly`.
+- **Range behavior**: `rangeMode`, `preventRangeReversal`, the hover preview and
   `previewRange` override.
-- **Environment** — `temporal`, `timeZone`, `locale`, `weekStartDay`.
+- **Environment**: `temporal`, `timeZone`, `locale`, `weekStartDay`.
 
-What it does _not_ manage: focus, keyboard navigation, and which month/weeks are visible —
-those belong to the view roots ([MonthView](/docs/month-view), [WeeksView](/docs/weeks-view)),
-which is why the provider alone renders nothing interactive.
+It does _not_ manage focus, keyboard navigation, or which months or weeks are visible.
+Those belong to the view roots ([MonthView](/docs/month-view), [WeeksView](/docs/weeks-view)),
+so the provider alone renders nothing interactive.
 
 ## Reading state with hooks
 
 Two hooks expose the provider's context, split by volatility so components can subscribe
 to only what they need:
 
-- `useCalendarStable()` — configuration and stable callbacks (`onSelect`, `setRange`,
-  `selectionMode`, `minValue`, `maxValue`, `temporal`, `locale`, `timeZone`, …). Doesn't
+- `useCalendarStable()`: configuration and stable callbacks (`onSelect`, `setRange`,
+  `selectionMode`, `minValue`, `maxValue`, `temporal`, `locale`, `timeZone`, …). It doesn't
   change during normal interaction.
-- `useCalendarState()` — the live values (`selected`, `selectedDates`, `rangeStart`,
+- `useCalendarState()`: the live values (`selected`, `selectedDates`, `rangeStart`,
   `rangeEnd`, `hoveredDate`, `previewStart`, `previewEnd`).
 
 ```tsx

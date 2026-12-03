@@ -30,10 +30,10 @@ function DocContent() {
       <Tags.Paragraph>
         Colander is a library of unstyled React components for building
         calendars and date pickers. Instead of shipping a finished date picker
-        with a theme to override, it gives you the primitives — grids, day
-        cells, navigation buttons, range overlays — that you compose and style
-        yourself. You own every pixel; Colander owns the date math, keyboard
-        navigation, selection logic, and accessibility semantics.
+        with a theme to override, it gives you the primitives (grids, day cells,
+        navigation buttons, range overlays) that you compose and style yourself.
+        You own every pixel; Colander owns the date math, keyboard navigation,
+        selection logic, and accessibility semantics.
       </Tags.Paragraph>
       <Tags.CodeBlock data-language="tsx">
         {
@@ -50,21 +50,21 @@ function DocContent() {
         Every component renders a plain semantic element (
         <code>{"<table>"}</code>, <code>{"<td>"}</code>,{" "}
         <code>{"<button>"}</code>, …) with no CSS attached. You style with any
-        tool you already use — plain CSS, Tailwind, CSS-in-JS — through three
+        tool you already use (plain CSS, Tailwind, CSS-in-JS) through three
         hooks the library exposes:
       </Tags.Paragraph>
       <ul>
         <li>
           <strong>
             <code>className</code>
-          </strong>{" "}
-          — every component accepts one, like any React element.
+          </strong>
+          : every component accepts one, like any React element.
         </li>
         <li>
           <strong>
             <code>data-*</code> attributes
-          </strong>{" "}
-          — interaction state is stamped onto the DOM (
+          </strong>
+          : interaction state is written onto the DOM (
           <code>data-selected</code>, <code>data-today</code>,{" "}
           <code>data-in-range</code>, <code>data-disabled</code>, …), so most
           styling is just CSS attribute selectors.
@@ -72,30 +72,31 @@ function DocContent() {
         <li>
           <strong>
             The <code>render</code> prop
-          </strong>{" "}
-          — swap out the rendered element entirely and receive a fully typed{" "}
-          <code>state</code> object, following the same pattern as{" "}
-          <a href="https://base-ui.com">Base UI</a>.
+          </strong>
+          : replaces the rendered element and passes a fully typed{" "}
+          <code>state</code> object. <a href="https://base-ui.com">Base UI</a>{" "}
+          uses the same pattern.
         </li>
       </ul>
       <Tags.Paragraph>
-        See the <a href="/docs/styling">Styling guide</a> for the full picture.
+        All three are covered in the <a href="/docs/styling">Styling guide</a>.
       </Tags.Paragraph>
       <Tags.Heading level={3} id="temporal-first">
         Temporal-first
       </Tags.Heading>
       <Tags.Paragraph>
         Colander is built on the{" "}
-        <a href="https://tc39.es/proposal-temporal/docs/">Temporal API</a> — the
+        <a href="https://tc39.es/proposal-temporal/docs/">Temporal API</a>, the
         modern replacement for JavaScript's <code>Date</code>. Selected values
-        are precise, immutable Temporal objects (<code>Temporal.PlainDate</code>{" "}
-        by default) instead of <code>Date</code> instances that secretly carry a
-        time and a time zone. That eliminates the classic date picker bug class:
-        off-by-one days caused by implicit UTC/local conversions.
+        are immutable Temporal objects (<code>Temporal.PlainDate</code> by
+        default) instead of <code>Date</code> instances, which carry a time and
+        a time zone even when you only mean a date. That eliminates the classic
+        date picker bug class: off-by-one days caused by implicit UTC/local
+        conversions.
       </Tags.Paragraph>
       <Tags.Paragraph>
-        You choose the value type per calendar with the <code>format</code> prop
-        — <code>PlainDate</code>, <code>PlainDateTime</code>,{" "}
+        You choose the value type per calendar with the <code>format</code>{" "}
+        prop: <code>PlainDate</code>, <code>PlainDateTime</code>,{" "}
         <code>ZonedDateTime</code>, a plain object, or even a legacy{" "}
         <code>Date</code> if you're integrating with existing code. The library
         doesn't bundle a Temporal implementation; you pass one in (a ~20 kB
@@ -109,15 +110,15 @@ function DocContent() {
         <li>
           <strong>
             <a href="/docs/month-view">MonthView</a>
-          </strong>{" "}
-          — the traditional paged month grid, including multi-month layouts (up
+          </strong>
+          : the traditional paged month grid, including multi-month layouts (up
           to 12 side by side).
         </li>
         <li>
           <strong>
             <a href="/docs/weeks-view">WeeksView</a>
-          </strong>{" "}
-          — a continuously scrolling window of week rows that spans month
+          </strong>
+          : a continuously scrolling window of week rows that spans month
           boundaries, like the mini-calendars in Google Calendar or Fantastical.
           You control how many weeks are visible and scroll by row or by page.
         </li>
@@ -128,15 +129,14 @@ function DocContent() {
         mode, bounds, locale, and time zone are shared, so you can even render
         both views of the same selection at once.
       </Tags.Paragraph>
-      <Tags.Heading level={3} id="selection-built-for-real-products">
-        Selection built for real products
+      <Tags.Heading level={3} id="selection">
+        Selection
       </Tags.Heading>
       <Tags.Paragraph>
-        Single, multiple, and range selection are all first-class, each with
-        controlled and uncontrolled modes. Range selection goes well beyond
-        click-twice: a live hover preview, six configurable policies for what a
-        click inside an existing range means (<code>rangeMode</code>), and
-        draggable range-boundary handles. See{" "}
+        Single, multiple and range selection each work in controlled and
+        uncontrolled modes. Range selection has a live hover preview, six
+        policies for what a click inside an existing range does (
+        <code>rangeMode</code>), and draggable range-boundary handles. See{" "}
         <a href="/docs/selection-modes">Selection modes</a>.
       </Tags.Paragraph>
       <Tags.Heading level={3} id="accessible-by-default">
@@ -182,9 +182,9 @@ function DocContent() {
               <strong>react-datepicker</strong>
             </td>
             <td>
-              A batteries-included widget: fast to drop in, hard to restyle
-              deeply. Colander is the opposite — more assembly, unlimited
-              control over markup and design.
+              A complete widget: fast to drop in, hard to restyle deeply.
+              Colander is the opposite: more assembly, full control over markup
+              and design.
             </td>
           </tr>
           <tr>
@@ -211,14 +211,14 @@ function DocContent() {
       </table>
       <Tags.Paragraph>
         Choose Colander when you're building a{" "}
-        <strong>design-system-grade calendar</strong> — a component you'll style
-        precisely, extend with custom cells or overlays, and keep for years —
-        and you want date values that are actually dates.
+        <strong>calendar for a design system</strong>: one you will style
+        precisely, extend with custom cells or overlays, and maintain for years,
+        and where you want values typed as Temporal dates.
       </Tags.Paragraph>
       <Tags.Heading level={2} id="when-to-use-it">
         When <em>not</em> to use it
       </Tags.Heading>
-      <Tags.Paragraph>Honesty saves you an afternoon:</Tags.Paragraph>
+      <Tags.Paragraph>Cases where Colander is the wrong choice:</Tags.Paragraph>
       <ul>
         <li>
           <strong>You want a finished picker in ten minutes.</strong> Colander
@@ -245,15 +245,15 @@ function DocContent() {
       </Tags.Heading>
       <ul>
         <li>
-          <a href="/docs/quick-start">Quick start</a> — install and build your
+          <a href="/docs/quick-start">Quick start</a>: install and build your
           first calendar.
         </li>
         <li>
-          <a href="/docs/composition">Composition</a> — how the pieces fit
+          <a href="/docs/composition">Composition</a>: how the pieces fit
           together.
         </li>
         <li>
-          <a href="/docs/styling">Styling</a> — the data-attribute and
+          <a href="/docs/styling">Styling</a>: the data-attribute and
           render-prop styling model.
         </li>
       </ul>
