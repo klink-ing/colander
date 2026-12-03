@@ -813,11 +813,34 @@ export type WeekNumberCellState = {
   weekNumber: number;
 };
 
+/**
+ * Computes the week number displayed by a `WeekNumberCell`.
+ *
+ * @param weekDays - The dates of the week row, in display order.
+ * @param temporal - The Temporal namespace in use by the calendar.
+ * @returns The week number to display.
+ */
+export type WeekNumberStrategy = (
+  weekDays: Temporal.PlainDate[],
+  temporal: TemporalNamespace,
+) => number;
+
+/** Own props for the `WeekNumberCell` component. */
+export interface WeekNumberCellOwnProps {
+  /**
+   * Custom week-numbering strategy. When omitted, week numbers follow
+   * ISO 8601 (generalized to the week's midpoint day for calendars whose
+   * weeks are not 7 days). See {@link WeekNumberCell} for details.
+   */
+  getWeekNumber?: WeekNumberStrategy;
+}
+
 /** Full props for the `WeekNumberCell` component. */
 export type WeekNumberCellProps = useRender.ComponentProps<
   "td",
   WeekNumberCellState
->;
+> &
+  WeekNumberCellOwnProps;
 
 /** State exposed by the `WeekNumberHeader` component. */
 export type WeekNumberHeaderState = {

@@ -85,7 +85,8 @@ A lone `min` or `max` is honored; the missing side is unlimited.
 ## Week numbers
 
 Add a `WeekNumberHeader` to the header row and a `WeekNumberCell` at the start of the week
-template to show ISO week numbers (determined by each row's Thursday, per ISO 8601):
+template to show week numbers. By default they follow ISO 8601 (each row is numbered by its
+Thursday, whichever day the row starts on):
 
 ```tsx
 <GridHeader>
@@ -100,6 +101,14 @@ template to show ISO week numbers (determined by each row's Thursday, per ISO 86
     </DayCellTemplate>
   </WeekTemplate>
 </GridBody>
+```
+
+To use a different scheme (for example, counting weeks from January 1), pass `getWeekNumber`. It receives the
+row's dates in display order plus the calendar's `Temporal` namespace and returns the number to
+show:
+
+```tsx
+<WeekNumberCell getWeekNumber={(days) => Math.ceil(days[0]!.dayOfYear / 7)} />
 ```
 
 ## API reference

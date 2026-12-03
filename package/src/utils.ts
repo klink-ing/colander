@@ -592,7 +592,14 @@ export function getWeekdayNames(
 /**
  * Computes the ISO 8601 week number for a given date.
  *
- * The ISO week number is determined by the Thursday of the date's ISO week.
+ * The ISO week number is determined by the Thursday of the date's ISO week:
+ * a week belongs to the year that contains the majority of its days, i.e.
+ * the year containing its midpoint day. For 7-day weeks this is exactly
+ * ISO 8601 (Thursday rule, Jan 4 always in week 1).
+ *
+ * For calendars whose weeks have N ≠ 7 days, the same construction is
+ * generalized: the midpoint is day ⌈N/2⌉ of the week, and the anchor date
+ * that is always in week 1 is January (N − ⌈N/2⌉ + 1).
  *
  * @param date - The date to compute the week number for.
  * @param T - Temporal namespace.
@@ -601,12 +608,19 @@ export function getISOWeekNumber(
   date: Temporal.PlainDate,
   T: TemporalNamespace,
 ): number {
-  // ISO dayOfWeek: 1=Mon...7=Sun
-  // Find the Thursday of this ISO week
-  const thursday = date.add({ days: 4 - date.dayOfWeek });
-  // Jan 4 is always in ISO week 1
-  const jan4 = T.PlainDate.from({ year: thursday.year, month: 1, day: 4 });
-  const jan4Thursday = jan4.add({ days: 4 - jan4.dayOfWeek });
-  const daysDiff = thursday.since(jan4Thursday, { largestUnit: "days" }).days;
-  return Math.round(daysDiff / 7) + 1;
+  const daysInWeek = date.daysInWeek;
+  // Midpoint of the week: day ⌈N/2⌉, 1-indexed (Thursday for ISO weeks).
+  const midpoint = Math.ceil(daysInWeek / 2);
+  const midDay = date.add({ days: midpoint - date.dayOfWeek });
+  // Jan (N − midpoint + 1) is always in week 1 (Jan 4 for ISO weeks):
+  // it is the only date whose week is guaranteed to contain the year's
+  // first midpoint day.
+  const anchor = T.PlainDate.from({
+    year: midDay.year,
+    month: 1,
+    day: daysInWeek - midpoint + 1,
+  });
+  const anchorMidDay = anchor.add({ days: midpoint - anchor.dayOfWeek });
+  const daysDiff = midDay.since(anchorMidDay, { largestUnit: "days" }).days;
+  return Math.round(daysDiff / daysInWeek) + 1;
 }
