@@ -1,5 +1,5 @@
 import { Temporal } from "@js-temporal/polyfill";
-import { describe, it, expect } from "vitest";
+import { describe, it, expect } from "vite-plus/test";
 import type { OutOfRangeBehavior } from "./out-of-range";
 import { createWeekWindowPolicy } from "./weeks-window";
 

@@ -17,17 +17,10 @@
     "eslint-plugin-tailwind-canonical-classes": "catalog:",
     "semantic-release": "catalog:",
     "tsx": "catalog:",
-    "vite-plus": "catalog:"
+    "vite-plus": "catalog:voidzero"
   },
   "engines": {
     "node": ">=24.14.1"
   },
-  "packageManager": "pnpm@10.33.0",
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "esbuild",
-      "lightningcss",
-      "sharp"
-    ]
-  }
+  "packageManager": "pnpm@11.28.9"
 }
