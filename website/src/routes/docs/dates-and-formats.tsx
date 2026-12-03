@@ -105,7 +105,7 @@ function DocContent() {
             <td>
               <code>Temporal.PlainDate</code>
             </td>
-            <td>You need a calendar date, nothing more. The right default.</td>
+            <td>You need a calendar date, nothing more.</td>
           </tr>
           <tr>
             <td>

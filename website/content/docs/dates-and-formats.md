@@ -46,7 +46,7 @@ of the values that cross the boundary to _your_ code: `value`, `defaultValue`, `
 
 | `format`                  | Value type                | Use when                                                                          |
 | ------------------------- | ------------------------- | --------------------------------------------------------------------------------- |
-| `"PlainDate"` _(default)_ | `Temporal.PlainDate`      | You need a calendar date, nothing more. The right default.                        |
+| `"PlainDate"` _(default)_ | `Temporal.PlainDate`      | You need a calendar date, nothing more.                                           |
 | `"PlainDateTime"`         | `Temporal.PlainDateTime`  | A date with a wall-clock time (existing time is preserved when the date changes). |
 | `"ZonedDateTime"`         | `Temporal.ZonedDateTime`  | A precise instant in a time zone.                                                 |
 | `"PlainYearMonth"`        | `Temporal.PlainYearMonth` | Month-granularity values.                                                         |
