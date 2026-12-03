@@ -1,0 +1,22 @@
+name: PR title and release note
+
+# Checks the PR title against Conventional Commits, and the description's
+# "## Release note" where one is needed. A promotion's hand-written
+# "## Release notes" are checked by the release notes preview instead.
+# See https://github.com/klink-ing/release-kit.
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+
+permissions: {}
+
+jobs:
+  check-pr:
+    name: check-pr
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check the title and release note
+        uses: klink-ing/release-kit/actions/check-pr@264b549413db8c3102174a3abfb83dc4e6eae623 # v1.0.0
+        with:
+          integration-branch: main
