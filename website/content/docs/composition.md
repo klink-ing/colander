@@ -108,7 +108,10 @@ Rules of thumb:
 - **`state` is read-only and fully typed** per component (`DayButtonState`,
   `WeekTemplateState`, `RangeSelectedState`, …). Every state also includes `state.root`
   (a `RootState`) with calendar-wide values: `selected`, `rangeStart`/`rangeEnd`,
-  `viewing`, `focused`, `locale`, `timeZone`, and more.
+  `viewing`, `focused`, `locale`, `timeZone`, and more. A day cell or `DayButton`
+  re-renders only when its own date's state changes, until its render function reads
+  `state.root`; from then on it also re-renders whenever any calendar-wide value changes.
+  `state.root` is a getter, so `{...state}` does not copy it.
 - Keep the element type semantically equivalent (a `<td>` for cell parts, a `<button>` for
   interactive parts) so the grid semantics survive.
 
