@@ -58,11 +58,6 @@ function MonthViewRoot(props: MonthViewRootProps) {
   const T = calStable.temporal;
   const { timeZone, today, weekStartDay, isDateDisabled } = calStable;
 
-  // --- Focus state ---
-  const [focusedDate, setFocusedDate] = useState<Temporal.PlainDate>(() =>
-    resolveInitialAnchor(calState.selected, today, timeZone, T),
-  );
-
   const [gridHasFocus, setGridHasFocus] = useState(false);
   const gridFocusedRef = useRef(false);
 
@@ -79,6 +74,20 @@ function MonthViewRoot(props: MonthViewRootProps) {
       }),
     [numberOfMonths, outOfRangeBehavior, minValue, maxValue, T],
   );
+
+  // --- Focus state ---
+  // Focus starts inside the window the view opens on. Arrow keys move from
+  // the focused date, so focus outside the window would pull the view to it.
+  const [focusedDate, setFocusedDate] = useState<Temporal.PlainDate>(() => {
+    const anchor = resolveInitialAnchor(calState.selected, today, timeZone, T);
+    const opening = monthProp ?? defaultMonthProp;
+    if (!opening || windowPolicy.isVisible(opening, anchor)) return anchor;
+    return T.PlainDate.from({
+      year: opening.year,
+      month: opening.month,
+      day: 1,
+    });
+  });
 
   const initialAnchor = useCallback(
     () => resolveInitialAnchor(calState.selected, today, timeZone, T),
