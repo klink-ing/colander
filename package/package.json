@@ -142,6 +142,7 @@
     "react": "catalog:",
     "react-dom": "catalog:",
     "rollup-plugin-visualizer": "catalog:",
+    "ts-morph": "catalog:",
     "tsx": "catalog:",
     "typescript": "catalog:",
     "vite": "catalog:voidzero",

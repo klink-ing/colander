@@ -1,4 +1,5 @@
-import ts from "typescript";
+// TypeScript 7 ships no JS compiler API; ts-morph bundles the classic one.
+import { ts } from "ts-morph";
 
 /**
  * Strips all TypeScript type annotations from source code,

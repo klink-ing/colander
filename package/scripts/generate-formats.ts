@@ -11,7 +11,8 @@
 import { execSync } from "node:child_process";
 import * as fs from "node:fs";
 import * as path from "node:path";
-import ts from "typescript";
+// TypeScript 7 ships no JS compiler API; ts-morph bundles the classic one.
+import { ts } from "ts-morph";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const SRC = path.join(ROOT, "src");
