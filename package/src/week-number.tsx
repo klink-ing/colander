@@ -9,6 +9,7 @@ import type {
   WeekNumberCellProps,
   WeekNumberHeaderState,
   WeekNumberHeaderProps,
+  WeekNumberStrategy,
 } from "./types";
 import { getISOWeekNumber } from "./utils";
 import { useViewState } from "./view-context";
@@ -18,30 +19,40 @@ const weekNumberCellStateAttributesMapping = {
   weekNumber: (v) => ({ "data-week-number": String(v) }),
 } as const satisfies StateAttributesMapping<WeekNumberCellState>;
 
+/**
+ * Default strategy: ISO 8601, generalized to the week's midpoint day.
+ *
+ * A week belongs to the year containing the majority of its days, i.e. the
+ * year containing its midpoint day (day ⌈N/2⌉ of an N-day week — Thursday
+ * for 7-day ISO weeks). The midpoint day of the row is located and its week
+ * number computed via {@link getISOWeekNumber}.
+ */
+const defaultWeekNumberStrategy: WeekNumberStrategy = (weekDays, T) => {
+  let midDay = weekDays[0];
+  if (midDay === undefined) return 0;
+  const midpoint = Math.ceil(midDay.daysInWeek / 2);
+  for (const d of weekDays) {
+    if (d.dayOfWeek === midpoint) {
+      midDay = d;
+      break;
+    }
+  }
+  return getISOWeekNumber(midDay, T);
+};
+
 function WeekNumberCellFn(
   props: WeekNumberCellProps,
   ref: React.ForwardedRef<HTMLTableCellElement>,
 ) {
-  const { render, ...otherProps } = props;
+  const { render, getWeekNumber, ...otherProps } = props;
   const weekData = useContext(WeekDataContext);
   const { rootState } = useViewState();
   const { temporal: T } = useCalendarStable();
 
   const days = weekData?.days ?? [];
 
-  // ISO week number is determined by the Thursday of the week
-  const weekNumber = useMemo(() => {
-    // Find the Thursday in this week row — it determines the ISO week number
-    let thursday = days[0];
-    if (thursday === undefined) return 0;
-    for (const d of days) {
-      if (d.dayOfWeek === 4) {
-        thursday = d;
-        break;
-      }
-    }
-    return getISOWeekNumber(thursday, T);
-  }, [days, T]);
+  const strategy = getWeekNumber ?? defaultWeekNumberStrategy;
+  const weekNumber = useMemo(() => strategy(days, T), [strategy, days, T]);
 
   const state = useMemo<WeekNumberCellState>(
     () => ({
@@ -68,8 +79,26 @@ function WeekNumberCellFn(
 }
 
 /**
- * Renders the ISO 8601 week number for a week row. Must be used inside
- * a {@link WeekTemplate}. Renders a `<td>` with `role="rowheader"`.
+ * Renders the week number for a week row. Must be used inside a
+ * {@link WeekTemplate}. Renders a `<td>` with `role="rowheader"`.
+ *
+ * ## Week numbering
+ *
+ * By default, week numbers follow ISO 8601: a week belongs to the year that
+ * contains the majority of its days, which is the year containing the week's
+ * midpoint day (Thursday for a Monday–Sunday 7-day week), and week 1 is the
+ * week containing the year's first midpoint day (equivalently, January 4).
+ * This holds regardless of which day the displayed week row starts on.
+ *
+ * For calendars whose weeks are not 7 days, the default generalizes the same
+ * rule: the midpoint is day ⌈N/2⌉ of an N-day week and the week-1 anchor is
+ * January (N − ⌈N/2⌉ + 1). Note that no standard defines week numbering for
+ * such calendars, so the default is a best-effort extrapolation.
+ *
+ * Pass `getWeekNumber` to override the numbering entirely (e.g. US-style
+ * numbering where week 1 contains January 1, or fiscal-year weeks). It
+ * receives the week row's dates in display order plus the calendar's
+ * Temporal namespace, and must return the number to display.
  */
 export const WeekNumberCell = forwardRef(WeekNumberCellFn) as (
   props: WeekNumberCellProps & React.RefAttributes<HTMLTableCellElement>,
