@@ -108,7 +108,7 @@ row's dates in display order plus the calendar's `Temporal` namespace and return
 show:
 
 ```tsx
-<WeekNumberCell getWeekNumber={(days) => (days[0].dayOfYear / 7 + 1) | 0} />
+<WeekNumberCell getWeekNumber={(days) => Math.ceil(days[0]!.dayOfYear / 7)} />
 ```
 
 ## API reference

@@ -189,11 +189,23 @@ function DocContent() {
       <Tags.Paragraph>
         Add a <code>WeekNumberHeader</code> to the header row and a{" "}
         <code>WeekNumberCell</code> at the start of the week template to show
-        ISO week numbers (determined by each row's Thursday, per ISO 8601):
+        week numbers. By default they follow ISO 8601 (each row is numbered by
+        its Thursday, whichever day the row starts on):
       </Tags.Paragraph>
       <Tags.CodeBlock data-language="tsx">
         {
           '<GridHeader>\n  <WeekNumberHeader className="weeknum" />\n  <GridHeaderCell />\n</GridHeader>\n<GridBody>\n  <WeekTemplate>\n    <WeekNumberCell className="weeknum" />\n    <DayCellTemplate>\n      <DayButton />\n    </DayCellTemplate>\n  </WeekTemplate>\n</GridBody>\n'
+        }
+      </Tags.CodeBlock>
+      <Tags.Paragraph>
+        To use a different scheme (for example, counting weeks from January 1),
+        pass <code>getWeekNumber</code>. It receives the row's dates in display
+        order plus the calendar's <code>Temporal</code> namespace and returns
+        the number to show:
+      </Tags.Paragraph>
+      <Tags.CodeBlock data-language="tsx">
+        {
+          "<WeekNumberCell getWeekNumber={(days) => Math.ceil(days[0]!.dayOfYear / 7)} />\n"
         }
       </Tags.CodeBlock>
       <Tags.Heading level={2} id="api-reference">
