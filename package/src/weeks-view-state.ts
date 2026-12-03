@@ -441,7 +441,7 @@ export function useWeeksViewRootState(props: WeeksViewRootProps) {
   );
 
   const viewStableCtx = useMemo<ViewStableContextValue>(
-    () => ({ gridFocusedRef, outsideDays: "enabled" }),
+    () => ({ gridFocusedRef, outsideDays: "enabled", setFocusedDate }),
     [],
   );
 

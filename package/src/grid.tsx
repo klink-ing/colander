@@ -571,26 +571,28 @@ export function WeekTemplate(props: WeekTemplateProps) {
         : undefined,
     [gridMonthCtx],
   );
-  const Instance = WeekInstance;
+  const gridRowIndex = outerWeekData?.gridRowIndex;
+  // Built once per set of weeks, so a focus or selection change that
+  // re-renders this template leaves the day cells' context untouched.
+  const weekValues = useMemo(
+    () =>
+      weeks.map((weekDays, i) => ({
+        days: weekDays,
+        weekIndex: i,
+        ...(gridMonth !== undefined && { gridMonth }),
+        ...(gridRowIndex !== undefined && { gridRowIndex }),
+      })),
+    [weeks, gridMonth, gridRowIndex],
+  );
 
   return (
     <>
-      {weeks.map((weekDays, i) => {
-        const firstDay = weekDays[0];
+      {weekValues.map((value) => {
+        const firstDay = value.days[0];
         if (firstDay === undefined) return null;
         return (
-          <WeekDataContext.Provider
-            key={firstDay.toString()}
-            value={{
-              days: weekDays,
-              weekIndex: i,
-              ...(gridMonth !== undefined && { gridMonth }),
-              ...(outerWeekData?.gridRowIndex !== undefined && {
-                gridRowIndex: outerWeekData.gridRowIndex,
-              }),
-            }}
-          >
-            <Instance {...props} />
+          <WeekDataContext.Provider key={firstDay.toString()} value={value}>
+            <WeekInstance {...props} />
           </WeekDataContext.Provider>
         );
       })}

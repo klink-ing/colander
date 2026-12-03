@@ -241,6 +241,22 @@ export function WeeksGrid(props: {
     return map;
   }, [monthBoundaries]);
 
+  // Per-row context values, built once per set of weeks so a focus or
+  // selection change leaves the day cells' context untouched.
+  const rowValues = useMemo(
+    () =>
+      weeks.map((week, i) => {
+        const days = weekDaysArrays[i] ?? [];
+        return {
+          // gridRowIndex: 1-based row index in the CSS grid (header is row 1,
+          // weeks start at row 2).
+          weekData: { days, weekIndex: week.weekIndex, gridRowIndex: i + 2 },
+          gridMonth: { weeks: [days], year: week.year, month: week.month },
+        };
+      }),
+    [weeks, weekDaysArrays],
+  );
+
   const rows: React.ReactNode[] = [];
 
   for (const [i, week] of weeks.entries()) {
@@ -263,20 +279,14 @@ export function WeeksGrid(props: {
     }
 
     // Provide WeekDataContext so DayCellTemplate and children work.
-    // gridRowIndex: 1-based row index in the CSS grid (header is row 1, weeks start at row 2).
-    const weekGridRow = i + 2; // +1 for 1-based, +1 for header
+    const rowValue = rowValues[i];
+    if (rowValue === undefined) continue;
     rows.push(
       <WeekDataContext.Provider
         key={week.startDate.toString()}
-        value={{ days, weekIndex: week.weekIndex, gridRowIndex: weekGridRow }}
+        value={rowValue.weekData}
       >
-        <GridMonthContext.Provider
-          value={{
-            weeks: [days],
-            year: week.year,
-            month: week.month,
-          }}
-        >
+        <GridMonthContext.Provider value={rowValue.gridMonth}>
           {weekRowChildren}
         </GridMonthContext.Provider>
       </WeekDataContext.Provider>,

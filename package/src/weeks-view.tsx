@@ -1,6 +1,7 @@
 import React, { forwardRef, useImperativeHandle } from "react";
 import { CalendarProvider } from "./calendar-provider";
 import type { CalendarProviderProps } from "./calendar-types";
+import { DayCellStoreProvider } from "./day-cell-store";
 import type { FirstWeekSpec, ScrollToWeekSnap } from "./resolve-first-week";
 import type { ValueFormat } from "./types";
 import {
@@ -49,7 +50,7 @@ function WeeksViewRootFn(
         <ViewStableContext.Provider value={viewStableCtx}>
           <ViewStateContext.Provider value={viewStateCtx}>
             <ViewContext.Provider value={viewCtx}>
-              {children}
+              <DayCellStoreProvider>{children}</DayCellStoreProvider>
             </ViewContext.Provider>
           </ViewStateContext.Provider>
         </ViewStableContext.Provider>
