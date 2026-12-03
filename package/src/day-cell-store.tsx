@@ -39,9 +39,11 @@ export const DayCellStoreContext =
  * subscribe per date, so a change re-renders only the cells it affects instead
  * of every cell under a context.
  *
- * The store is written during render so cells rendering in the same pass (a
- * month change mounts new ones) read current values, and subscribers are
- * notified once the change commits.
+ * The store is seeded on the first render and updated only after a change
+ * commits, never during render: a render React discards (a suspended
+ * transition) must not leak into cells that re-render meanwhile. Cells that
+ * render in the same pass as a change read the previous state first, then
+ * re-render from the layout effect before the browser paints.
  */
 export function DayCellStoreProvider(props: { children?: React.ReactNode }) {
   const {
@@ -105,8 +107,7 @@ export function DayCellStoreProvider(props: { children?: React.ReactNode }) {
   );
 
   const [store] = useState(() => createStore(snapshot));
-  store.replace(snapshot);
-  useIsoLayoutEffect(() => store.notify(), [store, snapshot]);
+  useIsoLayoutEffect(() => store.set(snapshot), [store, snapshot]);
 
   return (
     <DayCellStoreContext.Provider value={store}>

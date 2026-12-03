@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { Temporal } from "@js-temporal/polyfill";
 import { act, fireEvent, render } from "@testing-library/react";
-import type { ReactNode } from "react";
+import { Suspense, startTransition, useState, type ReactNode } from "react";
 import { describe, expect, it } from "vite-plus/test";
 import { DayButton, DayCellTemplate } from "./day-cell";
 import { Grid, GridBody, WeekTemplate } from "./grid";
@@ -220,5 +220,54 @@ describe("day cells subscribe to the store per date", () => {
       before: false,
       after: true,
     });
+  });
+
+  it("a suspended transition's value stays out of cells that re-render meanwhile", async () => {
+    const never = new Promise(() => {});
+    function SuspendOn20(props: { value: Temporal.PlainDate }) {
+      if (props.value.day === 20) throw never;
+      return null;
+    }
+    let setValue!: (value: Temporal.PlainDate) => void;
+    let setClassName!: (className: string) => void;
+    function UserCells() {
+      const [className, set] = useState("a");
+      setClassName = set;
+      return (
+        <Cells>
+          <DayCellTemplate className={className}>
+            <DayButton />
+          </DayCellTemplate>
+        </Cells>
+      );
+    }
+    function App() {
+      const [value, set] = useState(d("2026-03-15"));
+      setValue = set;
+      return (
+        <>
+          <MonthView {...base} value={value}>
+            <UserCells />
+          </MonthView>
+          <Suspense fallback={null}>
+            <SuspendOn20 value={value} />
+          </Suspense>
+        </>
+      );
+    }
+    const { container } = render(<App />);
+
+    // The transition renders the calendar with 03-20, then suspends, so it
+    // never commits. A re-render of the cells alone must still show 03-15.
+    await act(async () => {
+      startTransition(() => setValue(d("2026-03-20")));
+    });
+    act(() => setClassName("b"));
+
+    expect(
+      [...container.querySelectorAll("button[data-selected]")].map((b) =>
+        b.getAttribute("data-date"),
+      ),
+    ).toEqual(["2026-03-15"]);
   });
 });

@@ -3,19 +3,14 @@ import {
   useEffect,
   useInsertionEffect,
   useLayoutEffect,
-  useMemo,
   useRef,
-  useSyncExternalStore,
 } from "react";
+import { useSyncExternalStoreWithSelector } from "use-sync-external-store/shim/with-selector";
 
-/**
- * A minimal external store. `replace` swaps the state without notifying, so
- * an owner can publish during render and call `notify` once it commits.
- */
+/** A minimal external store. `set` replaces the state and notifies. */
 export interface Store<T> {
   get: () => T;
-  replace: (next: T) => void;
-  notify: () => void;
+  set: (next: T) => void;
   subscribe: (listener: () => void) => () => void;
 }
 
@@ -24,10 +19,9 @@ export function createStore<T>(initial: T): Store<T> {
   const listeners = new Set<() => void>();
   return {
     get: () => state,
-    replace: (next) => {
+    set: (next) => {
+      if (Object.is(state, next)) return;
       state = next;
-    },
-    notify: () => {
       for (const listener of listeners) listener();
     },
     subscribe: (listener) => {
@@ -51,34 +45,13 @@ export function useStoreSelector<T, S>(
   select: (state: T) => S,
   isEqual: (a: S, b: S) => boolean,
 ): S {
-  // The last slice this component committed, so a recreated `select` that
-  // yields an equal slice still returns the committed object.
-  const committed = useRef<{ value: S } | null>(null);
-
-  const getSelection = useMemo(() => {
-    let memo: { state: T; selection: S } | null = null;
-    return () => {
-      const state = store.get();
-      if (memo && Object.is(memo.state, state)) return memo.selection;
-      const next = select(state);
-      const prev = memo ? { value: memo.selection } : committed.current;
-      const selection = prev && isEqual(prev.value, next) ? prev.value : next;
-      memo = { state, selection };
-      return selection;
-    };
-  }, [store, select, isEqual]);
-
-  const selection = useSyncExternalStore(
+  return useSyncExternalStoreWithSelector(
     store.subscribe,
-    getSelection,
-    getSelection,
+    store.get,
+    store.get,
+    select,
+    isEqual,
   );
-
-  useIsoLayoutEffect(() => {
-    committed.current = { value: selection };
-  }, [selection]);
-
-  return selection;
 }
 
 /**
