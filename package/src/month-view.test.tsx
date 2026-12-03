@@ -2092,3 +2092,91 @@ describe("outsideDays", () => {
     });
   });
 });
+
+describe("opening month", () => {
+  // 2020 dates keep the real today out of every window under test.
+  const ym = (s: string) => Temporal.PlainYearMonth.from(s);
+  const day = (s: string) => Temporal.PlainDate.from(s);
+
+  it.each([
+    {
+      description: "defaultMonth opens on that month, not today's",
+      props: { defaultMonth: ym("2020-03") },
+      keys: [],
+      expected: { months: ["2020-03"], focused: "2020-03-01", monthChanges: 0 },
+    },
+    {
+      description: "defaultMonth opens on that month in range mode",
+      props: { selectionMode: "range", defaultMonth: ym("2020-03") },
+      keys: [],
+      expected: { months: ["2020-03"], focused: "2020-03-01", monthChanges: 0 },
+    },
+    {
+      description: "defaultMonth wins over a defaultValue outside it",
+      props: { defaultMonth: ym("2020-03"), defaultValue: day("2020-05-15") },
+      keys: [],
+      expected: { months: ["2020-03"], focused: "2020-03-01", monthChanges: 0 },
+    },
+    {
+      description: "a defaultValue inside a multi-month window keeps focus",
+      props: {
+        defaultMonth: ym("2020-03"),
+        defaultValue: day("2020-04-15"),
+        numberOfMonths: 2,
+      },
+      keys: [],
+      expected: {
+        months: ["2020-03", "2020-04"],
+        focused: "2020-04-15",
+        monthChanges: 0,
+      },
+    },
+    {
+      description: "the first arrow key after defaultMonth moves within it",
+      props: { defaultMonth: ym("2020-03") },
+      keys: ["ArrowRight"],
+      expected: { months: ["2020-03"], focused: "2020-03-02", monthChanges: 0 },
+    },
+    {
+      description: "the first arrow key in a controlled month moves within it",
+      props: { month: ym("2020-03") },
+      keys: ["ArrowRight"],
+      expected: { months: ["2020-03"], focused: "2020-03-02", monthChanges: 0 },
+    },
+  ])("$description", ({ props, keys, expected }) => {
+    const onMonthChange = vi.fn();
+    let captured: { months: string[]; focused: string } | undefined;
+    const { container } = render(
+      <MonthView
+        {...defaultProps}
+        {...(props as object)}
+        onMonthChange={onMonthChange}
+      >
+        <Grid />
+        <MonthDataCapture
+          onCapture={(d) => {
+            captured = {
+              months: d.allMonths.map((m) =>
+                Temporal.PlainYearMonth.from(m).toString(),
+              ),
+              focused: d.focusedDate,
+            };
+          }}
+        />
+      </MonthView>,
+    );
+    const grid = container.querySelector('[role="grid"]')!;
+    for (const key of keys) {
+      act(() => {
+        grid.dispatchEvent(
+          new KeyboardEvent("keydown", { key, bubbles: true }),
+        );
+      });
+    }
+
+    expect({
+      ...captured,
+      monthChanges: onMonthChange.mock.calls.length,
+    }).toEqual(expected);
+  });
+});
