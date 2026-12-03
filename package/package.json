@@ -137,17 +137,16 @@
     "@testing-library/react": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
-    "@vitejs/plugin-react": "catalog:voidzero",
+    "@vitejs/plugin-react": "catalog:",
     "jsdom": "catalog:",
-    "oxlint": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
     "rollup-plugin-visualizer": "catalog:",
+    "ts-morph": "catalog:",
     "tsx": "catalog:",
     "typescript": "catalog:",
     "vite": "catalog:voidzero",
-    "vite-plus": "catalog:voidzero",
-    "vitest": "catalog:voidzero"
+    "vite-plus": "catalog:voidzero"
   },
   "peerDependencies": {
     "@base-ui/react": ">=1.0.0",

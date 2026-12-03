@@ -9,25 +9,25 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as DocsRouteImport } from './routes/docs'
-import { Route as DemoRouteImport } from './routes/demo'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DemoRouteImport } from './routes/demo'
+import { Route as DocsRouteImport } from './routes/docs'
 import { Route as DocsIndexRouteImport } from './routes/docs/index'
-import { Route as DocsWeeksViewRouteImport } from './routes/docs/weeks-view'
-import { Route as DocsStylingRouteImport } from './routes/docs/styling'
-import { Route as DocsSelectionModesRouteImport } from './routes/docs/selection-modes'
-import { Route as DocsQuickStartRouteImport } from './routes/docs/quick-start'
-import { Route as DocsMonthViewRouteImport } from './routes/docs/month-view'
-import { Route as DocsIntroductionRouteImport } from './routes/docs/introduction'
-import { Route as DocsDatesAndFormatsRouteImport } from './routes/docs/dates-and-formats'
-import { Route as DocsCompositionRouteImport } from './routes/docs/composition'
-import { Route as DocsCalendarProviderRouteImport } from './routes/docs/calendar-provider'
 import { Route as DocsAccessibilityRouteImport } from './routes/docs/accessibility'
+import { Route as DocsCalendarProviderRouteImport } from './routes/docs/calendar-provider'
+import { Route as DocsCompositionRouteImport } from './routes/docs/composition'
+import { Route as DocsDatesAndFormatsRouteImport } from './routes/docs/dates-and-formats'
+import { Route as DocsIntroductionRouteImport } from './routes/docs/introduction'
+import { Route as DocsMonthViewRouteImport } from './routes/docs/month-view'
+import { Route as DocsQuickStartRouteImport } from './routes/docs/quick-start'
+import { Route as DocsSelectionModesRouteImport } from './routes/docs/selection-modes'
+import { Route as DocsStylingRouteImport } from './routes/docs/styling'
+import { Route as DocsWeeksViewRouteImport } from './routes/docs/weeks-view'
 import { Route as DocsApiSymbolRouteImport } from './routes/docs/api/$symbol'
 
-const DocsRoute = DocsRouteImport.update({
-  id: '/docs',
-  path: '/docs',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DemoRoute = DemoRouteImport.update({
@@ -35,9 +35,9 @@ const DemoRoute = DemoRouteImport.update({
   path: '/demo',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const DocsRoute = DocsRouteImport.update({
+  id: '/docs',
+  path: '/docs',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DocsIndexRoute = DocsIndexRouteImport.update({
@@ -45,44 +45,9 @@ const DocsIndexRoute = DocsIndexRouteImport.update({
   path: '/',
   getParentRoute: () => DocsRoute,
 } as any)
-const DocsWeeksViewRoute = DocsWeeksViewRouteImport.update({
-  id: '/weeks-view',
-  path: '/weeks-view',
-  getParentRoute: () => DocsRoute,
-} as any)
-const DocsStylingRoute = DocsStylingRouteImport.update({
-  id: '/styling',
-  path: '/styling',
-  getParentRoute: () => DocsRoute,
-} as any)
-const DocsSelectionModesRoute = DocsSelectionModesRouteImport.update({
-  id: '/selection-modes',
-  path: '/selection-modes',
-  getParentRoute: () => DocsRoute,
-} as any)
-const DocsQuickStartRoute = DocsQuickStartRouteImport.update({
-  id: '/quick-start',
-  path: '/quick-start',
-  getParentRoute: () => DocsRoute,
-} as any)
-const DocsMonthViewRoute = DocsMonthViewRouteImport.update({
-  id: '/month-view',
-  path: '/month-view',
-  getParentRoute: () => DocsRoute,
-} as any)
-const DocsIntroductionRoute = DocsIntroductionRouteImport.update({
-  id: '/introduction',
-  path: '/introduction',
-  getParentRoute: () => DocsRoute,
-} as any)
-const DocsDatesAndFormatsRoute = DocsDatesAndFormatsRouteImport.update({
-  id: '/dates-and-formats',
-  path: '/dates-and-formats',
-  getParentRoute: () => DocsRoute,
-} as any)
-const DocsCompositionRoute = DocsCompositionRouteImport.update({
-  id: '/composition',
-  path: '/composition',
+const DocsAccessibilityRoute = DocsAccessibilityRouteImport.update({
+  id: '/accessibility',
+  path: '/accessibility',
   getParentRoute: () => DocsRoute,
 } as any)
 const DocsCalendarProviderRoute = DocsCalendarProviderRouteImport.update({
@@ -90,9 +55,44 @@ const DocsCalendarProviderRoute = DocsCalendarProviderRouteImport.update({
   path: '/calendar-provider',
   getParentRoute: () => DocsRoute,
 } as any)
-const DocsAccessibilityRoute = DocsAccessibilityRouteImport.update({
-  id: '/accessibility',
-  path: '/accessibility',
+const DocsCompositionRoute = DocsCompositionRouteImport.update({
+  id: '/composition',
+  path: '/composition',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsDatesAndFormatsRoute = DocsDatesAndFormatsRouteImport.update({
+  id: '/dates-and-formats',
+  path: '/dates-and-formats',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsIntroductionRoute = DocsIntroductionRouteImport.update({
+  id: '/introduction',
+  path: '/introduction',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsMonthViewRoute = DocsMonthViewRouteImport.update({
+  id: '/month-view',
+  path: '/month-view',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsQuickStartRoute = DocsQuickStartRouteImport.update({
+  id: '/quick-start',
+  path: '/quick-start',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsSelectionModesRoute = DocsSelectionModesRouteImport.update({
+  id: '/selection-modes',
+  path: '/selection-modes',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsStylingRoute = DocsStylingRouteImport.update({
+  id: '/styling',
+  path: '/styling',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsWeeksViewRoute = DocsWeeksViewRouteImport.update({
+  id: '/weeks-view',
+  path: '/weeks-view',
   getParentRoute: () => DocsRoute,
 } as any)
 const DocsApiSymbolRoute = DocsApiSymbolRouteImport.update({
@@ -213,11 +213,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/docs': {
-      id: '/docs'
-      path: '/docs'
-      fullPath: '/docs'
-      preLoaderRoute: typeof DocsRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/demo': {
@@ -227,11 +227,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DemoRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/docs': {
+      id: '/docs'
+      path: '/docs'
+      fullPath: '/docs'
+      preLoaderRoute: typeof DocsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/docs/': {
@@ -241,60 +241,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsIndexRouteImport
       parentRoute: typeof DocsRoute
     }
-    '/docs/weeks-view': {
-      id: '/docs/weeks-view'
-      path: '/weeks-view'
-      fullPath: '/docs/weeks-view'
-      preLoaderRoute: typeof DocsWeeksViewRouteImport
-      parentRoute: typeof DocsRoute
-    }
-    '/docs/styling': {
-      id: '/docs/styling'
-      path: '/styling'
-      fullPath: '/docs/styling'
-      preLoaderRoute: typeof DocsStylingRouteImport
-      parentRoute: typeof DocsRoute
-    }
-    '/docs/selection-modes': {
-      id: '/docs/selection-modes'
-      path: '/selection-modes'
-      fullPath: '/docs/selection-modes'
-      preLoaderRoute: typeof DocsSelectionModesRouteImport
-      parentRoute: typeof DocsRoute
-    }
-    '/docs/quick-start': {
-      id: '/docs/quick-start'
-      path: '/quick-start'
-      fullPath: '/docs/quick-start'
-      preLoaderRoute: typeof DocsQuickStartRouteImport
-      parentRoute: typeof DocsRoute
-    }
-    '/docs/month-view': {
-      id: '/docs/month-view'
-      path: '/month-view'
-      fullPath: '/docs/month-view'
-      preLoaderRoute: typeof DocsMonthViewRouteImport
-      parentRoute: typeof DocsRoute
-    }
-    '/docs/introduction': {
-      id: '/docs/introduction'
-      path: '/introduction'
-      fullPath: '/docs/introduction'
-      preLoaderRoute: typeof DocsIntroductionRouteImport
-      parentRoute: typeof DocsRoute
-    }
-    '/docs/dates-and-formats': {
-      id: '/docs/dates-and-formats'
-      path: '/dates-and-formats'
-      fullPath: '/docs/dates-and-formats'
-      preLoaderRoute: typeof DocsDatesAndFormatsRouteImport
-      parentRoute: typeof DocsRoute
-    }
-    '/docs/composition': {
-      id: '/docs/composition'
-      path: '/composition'
-      fullPath: '/docs/composition'
-      preLoaderRoute: typeof DocsCompositionRouteImport
+    '/docs/accessibility': {
+      id: '/docs/accessibility'
+      path: '/accessibility'
+      fullPath: '/docs/accessibility'
+      preLoaderRoute: typeof DocsAccessibilityRouteImport
       parentRoute: typeof DocsRoute
     }
     '/docs/calendar-provider': {
@@ -304,11 +255,60 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsCalendarProviderRouteImport
       parentRoute: typeof DocsRoute
     }
-    '/docs/accessibility': {
-      id: '/docs/accessibility'
-      path: '/accessibility'
-      fullPath: '/docs/accessibility'
-      preLoaderRoute: typeof DocsAccessibilityRouteImport
+    '/docs/composition': {
+      id: '/docs/composition'
+      path: '/composition'
+      fullPath: '/docs/composition'
+      preLoaderRoute: typeof DocsCompositionRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/dates-and-formats': {
+      id: '/docs/dates-and-formats'
+      path: '/dates-and-formats'
+      fullPath: '/docs/dates-and-formats'
+      preLoaderRoute: typeof DocsDatesAndFormatsRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/introduction': {
+      id: '/docs/introduction'
+      path: '/introduction'
+      fullPath: '/docs/introduction'
+      preLoaderRoute: typeof DocsIntroductionRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/month-view': {
+      id: '/docs/month-view'
+      path: '/month-view'
+      fullPath: '/docs/month-view'
+      preLoaderRoute: typeof DocsMonthViewRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/quick-start': {
+      id: '/docs/quick-start'
+      path: '/quick-start'
+      fullPath: '/docs/quick-start'
+      preLoaderRoute: typeof DocsQuickStartRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/selection-modes': {
+      id: '/docs/selection-modes'
+      path: '/selection-modes'
+      fullPath: '/docs/selection-modes'
+      preLoaderRoute: typeof DocsSelectionModesRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/styling': {
+      id: '/docs/styling'
+      path: '/styling'
+      fullPath: '/docs/styling'
+      preLoaderRoute: typeof DocsStylingRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/weeks-view': {
+      id: '/docs/weeks-view'
+      path: '/weeks-view'
+      fullPath: '/docs/weeks-view'
+      preLoaderRoute: typeof DocsWeeksViewRouteImport
       parentRoute: typeof DocsRoute
     }
     '/docs/api/$symbol': {
