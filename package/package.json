@@ -129,6 +129,9 @@
   "scripts": {
     "prepublishOnly": "vp run build"
   },
+  "dependencies": {
+    "use-sync-external-store": "catalog:"
+  },
   "devDependencies": {
     "@base-ui/react": "catalog:",
     "@js-temporal/polyfill": "catalog:",
@@ -137,6 +140,7 @@
     "@testing-library/react": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
+    "@types/use-sync-external-store": "catalog:",
     "@vitejs/plugin-react": "catalog:",
     "jsdom": "catalog:",
     "react": "catalog:",

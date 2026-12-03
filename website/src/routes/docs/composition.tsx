@@ -138,7 +138,12 @@ function DocContent() {
           <code>RootState</code>) with calendar-wide values:{" "}
           <code>selected</code>, <code>rangeStart</code>/<code>rangeEnd</code>,{" "}
           <code>viewing</code>, <code>focused</code>, <code>locale</code>,{" "}
-          <code>timeZone</code>, and more.
+          <code>timeZone</code>, and more. A day cell or <code>DayButton</code>{" "}
+          re-renders only when its own date's state changes, until its render
+          function reads <code>state.root</code>; from then on it also
+          re-renders whenever any calendar-wide value changes.{" "}
+          <code>state.root</code> is a getter, so <code>{"{...state}"}</code>{" "}
+          does not copy it.
         </li>
         <li>
           Keep the element type semantically equivalent (a <code>{"<td>"}</code>{" "}

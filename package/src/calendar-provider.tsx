@@ -19,6 +19,7 @@ import {
   truncateDatesForMode,
   type SelectionResult,
 } from "./root-selection";
+import { useStableCallback } from "./store";
 import type {
   BaseRootState,
   DateRange,
@@ -466,7 +467,7 @@ function CalendarProvider<F extends ValueFormat = "PlainDate">(
   ]);
 
   // --- onSelect ---
-  const onSelect = useCallback(
+  const onSelectLatest = useCallback(
     (date: Temporal.PlainDate) => {
       const result = computeSelectionUpdate<F>({
         date,
@@ -515,7 +516,7 @@ function CalendarProvider<F extends ValueFormat = "PlainDate">(
   );
 
   // --- setRange ---
-  const setRange = useCallback(
+  const setRangeLatest = useCallback(
     (start: Temporal.PlainDate, end: Temporal.PlainDate) => {
       const result = computeSetRangeUpdate<F>({
         start,
@@ -544,6 +545,11 @@ function CalendarProvider<F extends ValueFormat = "PlainDate">(
       T,
     ],
   );
+
+  // Stable identities: both close over the committed selection, and the stable
+  // context holding them would otherwise change on every selection.
+  const onSelect = useStableCallback(onSelectLatest);
+  const setRange = useStableCallback(setRangeLatest);
 
   // --- Selected dates (non-null) ---
   const nonNullDates = useMemo(

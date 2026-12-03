@@ -24,6 +24,8 @@ export interface ViewStableContextValue {
   gridFocusedRef: React.RefObject<boolean>;
   /** How days outside the viewed month are displayed. Always `"enabled"` in WeeksView. */
   outsideDays: OutsideDays;
+  /** Moves the logically focused date (same function as {@link ViewContextValue.setFocusedDate}). */
+  setFocusedDate: (date: Temporal.PlainDate) => void;
 }
 
 /** @internal Volatile values shared by both views' parts. */

@@ -3,6 +3,7 @@ import { useCallback, useMemo, useRef, useState } from "react";
 import { useCalendarStable, useCalendarState } from "./calendar-context";
 import { CalendarProvider } from "./calendar-provider";
 import type { CalendarProviderProps } from "./calendar-types";
+import { DayCellStoreProvider } from "./day-cell-store";
 import {
   MonthViewStableContext,
   MonthViewStateContext,
@@ -265,7 +266,7 @@ function MonthViewRoot(props: MonthViewRootProps) {
   );
 
   const viewStableCtx = useMemo<ViewStableContextValue>(
-    () => ({ gridFocusedRef, outsideDays }),
+    () => ({ gridFocusedRef, outsideDays, setFocusedDate }),
     [outsideDays],
   );
 
@@ -280,7 +281,7 @@ function MonthViewRoot(props: MonthViewRootProps) {
         <ViewStableContext.Provider value={viewStableCtx}>
           <ViewStateContext.Provider value={viewStateCtx}>
             <ViewContext.Provider value={viewCtx}>
-              {children}
+              <DayCellStoreProvider>{children}</DayCellStoreProvider>
             </ViewContext.Provider>
           </ViewStateContext.Provider>
         </ViewStableContext.Provider>

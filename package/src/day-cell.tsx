@@ -1,11 +1,19 @@
 import { mergeProps } from "@base-ui/react/merge-props";
 import { useRender } from "@base-ui/react/use-render";
 import type { Temporal as TemporalPoly } from "@js-temporal/polyfill";
-import { useContext, useEffect, useRef, memo, forwardRef } from "react";
+import {
+  createContext,
+  forwardRef,
+  memo,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+} from "react";
 import { useCalendarStable } from "./calendar-context";
 import { WeekDataContext, DayCellDataContext } from "./context";
-import { dayCellStateEqual, useDayCellDeriver } from "./day-cell-state";
 import type { DayCellState } from "./day-cell-state";
+import { useDayCellState, useStandaloneDayCellState } from "./day-cell-store";
 import { MonthViewStateContext } from "./month-view-context";
 import type { StateAttributesMapping } from "./types";
 import type {
@@ -14,7 +22,7 @@ import type {
   DayCellTemplateState,
 } from "./types";
 import { shouldMoveDomFocus } from "./utils";
-import { useViewContext, useViewStable } from "./view-context";
+import { useViewStable } from "./view-context";
 
 export const dayStateAttributesMapping = {
   root: () => null,
@@ -51,21 +59,27 @@ export const dayStateAttributesMapping = {
   rangePreviewHasEnd: (v) => (v ? { "data-range-preview-has-end": "" } : null),
 } as const satisfies StateAttributesMapping<DayCellTemplateState>;
 
+/** @internal The enclosing day cell's state, read by its `DayButton`. */
+const DayCellStateContext = createContext<DayCellState | null>(null);
+
+type MonthKey = { year: number; month: number };
+
 /** Props for the memoized DayCellInstance. */
 interface DayCellInstanceProps {
   render?: DayCellTemplateProps["render"];
   date: TemporalPoly.PlainDate;
   columnIndex?: number | undefined;
+  gridMonth?: MonthKey | undefined;
   children?: React.ReactNode;
-  _derivedState: DayCellState;
   [key: string]: unknown;
 }
 
 function DayCellInstanceFn(props: DayCellInstanceProps) {
-  const { render, date, columnIndex, children, _derivedState, ...otherProps } =
+  const { render, date, columnIndex, gridMonth, children, ...otherProps } =
     props;
 
-  const state = _derivedState as unknown as DayCellTemplateState;
+  const derived = useDayCellState(date, columnIndex, gridMonth);
+  const state = derived as unknown as DayCellTemplateState;
 
   const defaultProps: Record<string, unknown> = state.hidden
     ? {
@@ -77,7 +91,7 @@ function DayCellInstanceFn(props: DayCellInstanceProps) {
         role: "gridcell",
         "aria-selected": state.selected || undefined,
         "aria-disabled": state.disabled || undefined,
-        children: children ?? <DayButton _derivedState={_derivedState} />,
+        children: children ?? <DayButton />,
       };
 
   const cell = useRender({
@@ -91,10 +105,16 @@ function DayCellInstanceFn(props: DayCellInstanceProps) {
 
   const outsideDisabled =
     state.hidden || (state.outsideMonth && state.disabled);
+  const cellData = useMemo(
+    () => ({ date, columnIndex, outsideDisabled }),
+    [date, columnIndex, outsideDisabled],
+  );
 
   return (
-    <DayCellDataContext.Provider value={{ date, columnIndex, outsideDisabled }}>
-      {cell}
+    <DayCellDataContext.Provider value={cellData}>
+      <DayCellStateContext.Provider value={derived}>
+        {cell}
+      </DayCellStateContext.Provider>
     </DayCellDataContext.Provider>
   );
 }
@@ -123,33 +143,30 @@ const DAY_CELL_HANDLED_KEYS: ReadonlySet<string> = new Set([
   "render",
   "date",
   "columnIndex",
+  "gridMonth",
   "children",
-  "_derivedState",
 ]);
 
 const DAY_BUTTON_HANDLED_KEYS: ReadonlySet<string> = new Set([
   "render",
   "date",
   "children",
-  "_derivedState",
+  "_state",
 ]);
 
+/**
+ * Whether a day cell can skip a parent re-render. Its own state comes from
+ * the store, so only props are compared here.
+ */
 export function dayCellInstancePropsAreEqual(
   prev: DayCellInstanceProps,
   next: DayCellInstanceProps,
 ): boolean {
-  // Skip `children` — React elements are always new objects. Child components
-  // that subscribe to context (e.g. DayButton fallback) get their own
-  // re-render via context; the optimised internal DayButton reads only
-  // stable context and is separately memo'd.
-  if (
-    prev.date !== next.date ||
-    prev.render !== next.render ||
-    prev.columnIndex !== next.columnIndex
-  )
-    return false;
   return (
-    dayCellStateEqual(prev._derivedState, next._derivedState) &&
+    prev.date === next.date &&
+    prev.render === next.render &&
+    prev.columnIndex === next.columnIndex &&
+    prev.gridMonth === next.gridMonth &&
     passThroughPropsEqual(prev, next, DAY_CELL_HANDLED_KEYS)
   );
 }
@@ -158,6 +175,19 @@ const DayCellInstance = memo(
   DayCellInstanceFn,
   dayCellInstancePropsAreEqual,
 ) as typeof DayCellInstanceFn;
+
+/** The cells of a whole month, for a `DayCellTemplate` outside any week row. */
+function MonthDayCells(props: Omit<DayCellTemplateProps, "date">) {
+  const monthState = useContext(MonthViewStateContext);
+  const days = monthState?.weeks.flat() ?? [];
+  return (
+    <>
+      {days.map((day) => (
+        <DayCellInstance key={day.toString()} {...props} date={day} />
+      ))}
+    </>
+  );
+}
 
 /**
  * Renders one `<td role="gridcell">` per day. Exposes data-attributes for
@@ -170,31 +200,28 @@ const DayCellInstance = memo(
 export function DayCellTemplate(props: DayCellTemplateProps) {
   const { date: dateProp, ...restProps } = props;
   const weekData = useContext(WeekDataContext);
-  const monthState = useContext(MonthViewStateContext);
-  const derive = useDayCellDeriver();
 
   if (dateProp) {
     return (
       <DayCellInstance
         {...restProps}
         date={dateProp}
-        _derivedState={derive(dateProp)}
+        gridMonth={weekData?.gridMonth}
       />
     );
   }
 
-  const days = weekData ? weekData.days : (monthState?.weeks.flat() ?? []);
-  const perWeek = weekData != null;
+  if (!weekData) return <MonthDayCells {...restProps} />;
 
   return (
     <>
-      {days.map((day, i) => (
+      {weekData.days.map((day, i) => (
         <DayCellInstance
           key={day.toString()}
           {...restProps}
           date={day}
-          columnIndex={perWeek ? i : undefined}
-          _derivedState={derive(day, perWeek ? i : undefined)}
+          columnIndex={i}
+          gridMonth={weekData.gridMonth}
         />
       ))}
     </>
@@ -205,7 +232,7 @@ export function DayCellTemplate(props: DayCellTemplateProps) {
 interface DayButtonInnerProps {
   render?: DayButtonProps["render"];
   date: TemporalPoly.PlainDate;
-  _derivedState?: DayCellState;
+  _state: DayCellState;
   [key: string]: unknown;
 }
 
@@ -213,17 +240,16 @@ function DayButtonInnerFn(
   props: DayButtonInnerProps,
   ref: React.ForwardedRef<HTMLButtonElement>,
 ) {
-  const { render, date, _derivedState, ...otherProps } = props;
+  const { render, date, _state, ...otherProps } = props;
   const { onSelect, locale, readOnly, setHoveredDate } = useCalendarStable();
-  const { setFocusedDate } = useViewContext();
-  const { gridFocusedRef } = useViewStable();
+  const { gridFocusedRef, setFocusedDate } = useViewStable();
 
   const internalRef = useRef<HTMLButtonElement>(null);
 
-  const isHidden = _derivedState?.hidden ?? false;
-  const isFocused = _derivedState?.focused ?? false;
-  const isTabTarget = _derivedState?.isTabTarget ?? false;
-  const isDisabled = _derivedState?.disabled ?? false;
+  const isHidden = _state.hidden;
+  const isFocused = _state.focused;
+  const isTabTarget = _state.isTabTarget;
+  const isDisabled = _state.disabled;
 
   useEffect(() => {
     if (
@@ -234,7 +260,7 @@ function DayButtonInnerFn(
     }
   }, [isFocused, gridFocusedRef]);
 
-  const state = _derivedState as unknown as DayCellTemplateState;
+  const state = _state as unknown as DayCellTemplateState;
 
   const defaultProps: Record<string, unknown> = isHidden
     ? {}
@@ -278,12 +304,12 @@ export function dayButtonInnerPropsAreEqual(
   prev: DayButtonInnerProps,
   next: DayButtonInnerProps,
 ): boolean {
-  if (prev.date !== next.date || prev.render !== next.render) return false;
-  if (!passThroughPropsEqual(prev, next, DAY_BUTTON_HANDLED_KEYS)) return false;
-  const a = prev._derivedState;
-  const b = next._derivedState;
-  if (!a || !b) return a === b;
-  return dayCellStateEqual(a, b);
+  return (
+    prev.date === next.date &&
+    prev.render === next.render &&
+    prev._state === next._state &&
+    passThroughPropsEqual(prev, next, DAY_BUTTON_HANDLED_KEYS)
+  );
 }
 
 // The `as any` casts are needed because DayButtonInnerProps uses an index
@@ -303,30 +329,28 @@ const DayButtonInner = memo(
  * Must be used inside a {@link DayCellTemplate} or given an explicit `date` prop.
  */
 function DayButtonFn(
-  props: DayButtonProps & {
-    _derivedState?: DayCellState;
-  },
+  props: DayButtonProps,
   ref: React.ForwardedRef<HTMLButtonElement>,
 ) {
-  const { date: dateProp, _derivedState, ...restProps } = props;
+  const { date: dateProp, ...restProps } = props;
+  const cellState = useContext(DayCellStateContext);
   const cellData = useContext(DayCellDataContext);
 
-  const resolvedDate = dateProp ?? cellData?.date;
+  // Inside a cell for the same date, reuse the cell's state.
+  if (cellState && (!dateProp || dateProp.equals(cellState.date))) {
+    return (
+      <DayButtonInner
+        {...restProps}
+        ref={ref}
+        date={cellState.date}
+        _state={cellState}
+      />
+    );
+  }
 
+  const resolvedDate = dateProp ?? cellData?.date;
   if (resolvedDate) {
-    // If we have derived state passed from parent, use it directly
-    if (_derivedState) {
-      return (
-        <DayButtonInner
-          {...restProps}
-          ref={ref}
-          date={resolvedDate}
-          _derivedState={_derivedState}
-        />
-      );
-    }
-    // Fallback: compute state (for standalone DayButton usage with explicit date)
-    return <DayButtonFallback ref={ref} {...restProps} date={resolvedDate} />;
+    return <StandaloneDayButton {...restProps} ref={ref} date={resolvedDate} />;
   }
 
   throw new Error(
@@ -335,30 +359,21 @@ function DayButtonFn(
 }
 
 export const DayButton = forwardRef(DayButtonFn) as (
-  props: DayButtonProps & {
-    _derivedState?: DayCellState;
-  } & React.RefAttributes<HTMLButtonElement>,
+  props: DayButtonProps & React.RefAttributes<HTMLButtonElement>,
 ) => React.ReactElement | null;
 
-/** Fallback for standalone DayButton usage that needs to read context. */
-function DayButtonFallbackFn(
+/** A `DayButton` outside any day cell: subscribes to its own date's state. */
+function StandaloneDayButtonFn(
   props: Omit<DayButtonProps, "date"> & { date: TemporalPoly.PlainDate },
   ref: React.ForwardedRef<HTMLButtonElement>,
 ) {
   const { date, ...restProps } = props;
-  const derive = useDayCellDeriver();
+  const state = useStandaloneDayCellState(date);
 
-  return (
-    <DayButtonInner
-      {...restProps}
-      ref={ref}
-      date={date}
-      _derivedState={derive(date)}
-    />
-  );
+  return <DayButtonInner {...restProps} ref={ref} date={date} _state={state} />;
 }
 
-const DayButtonFallback = forwardRef(DayButtonFallbackFn) as (
+const StandaloneDayButton = forwardRef(StandaloneDayButtonFn) as (
   props: Omit<DayButtonProps, "date"> & {
     date: TemporalPoly.PlainDate;
   } & React.RefAttributes<HTMLButtonElement>,

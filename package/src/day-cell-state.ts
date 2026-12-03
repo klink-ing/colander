@@ -1,7 +1,4 @@
 import type { Temporal } from "@js-temporal/polyfill";
-import { useContext } from "react";
-import { useCalendarStable, useCalendarState } from "./calendar-context";
-import { WeekDataContext, GridContext } from "./context";
 import type { GridOrientation } from "./context";
 import type {
   DayCellTemplateState,
@@ -9,7 +6,6 @@ import type {
   TemporalNamespace,
 } from "./types";
 import { isInRange as isInRangeUtil } from "./utils";
-import { useViewContext, useViewStable, useViewState } from "./view-context";
 
 /** A day cell's state: the public {@link DayCellTemplateState} plus the roving-tabindex flag. */
 export type DayCellState = DayCellTemplateState & { isTabTarget: boolean };
@@ -245,70 +241,4 @@ export function dayCellStateEqual(a: DayCellState, b: DayCellState): boolean {
     if (a[key] !== b[key]) return false;
   }
   return true;
-}
-
-/**
- * Reads the contexts a day cell depends on and returns a function that derives
- * the state of any cell. `columnIndex` defaults to the date's column in a
- * week starting on the calendar's `weekStartDay`.
- */
-export function useDayCellDeriver(): (
-  date: Temporal.PlainDate,
-  columnIndex?: number,
-) => DayCellState {
-  const { orientation } = useContext(GridContext);
-  const weekData = useContext(WeekDataContext);
-  const {
-    disabled,
-    isDateDisabled,
-    selectionMode,
-    temporal: T,
-    today,
-    weekStartDay,
-  } = useCalendarStable();
-  const { selectedDates, rangeStart, rangeEnd, previewStart, previewEnd } =
-    useCalendarState();
-  const viewCtx = useViewContext();
-  const { focusedDate, tabTargetDate } = viewCtx;
-  const { rootState, currentDateTime } = useViewState();
-  const { outsideDays } = useViewStable();
-
-  const inputs: DayCellInputs = {
-    T,
-    today: today(),
-    orientation,
-    rootState,
-    selectionMode,
-    selectedDates,
-    rangeStart,
-    rangeEnd,
-    previewStart,
-    previewEnd,
-    disabled,
-    isDateDisabled,
-    focusedDate,
-    tabTargetDate,
-    outsideDays,
-  };
-
-  // A weeks view has no "current month": every cell is in its own month, so
-  // `outsideMonth` is always false. Otherwise a cell belongs to the month of
-  // the grid it sits in (set per grid in multi-month mode).
-  const isWeeksView = viewCtx.viewType === "weeks";
-  const gridMonth = weekData?.gridMonth ?? currentDateTime;
-
-  return (date, columnIndex) => {
-    const daysInWeek = date.daysInWeek;
-    return computeDayCellState(
-      date,
-      {
-        columnIndex:
-          columnIndex ??
-          ((date.dayOfWeek % daysInWeek) - weekStartDay + daysInWeek) %
-            daysInWeek,
-        month: isWeeksView ? { year: date.year, month: date.month } : gridMonth,
-      },
-      inputs,
-    );
-  };
 }

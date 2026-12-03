@@ -6,104 +6,87 @@ import {
 } from "./day-cell";
 
 const date = Temporal.PlainDate.from("2026-03-15");
-
-/** Full derived-state object the comparators read, with field overrides. */
-function makeDerived(overrides: Record<string, unknown> = {}) {
-  return {
-    root: {},
-    date,
-    columnIndex: 0,
-    orientation: "horizontal",
-    outsideMonth: false,
-    hidden: false,
-    selected: false,
-    today: false,
-    disabled: false,
-    focused: false,
-    rangeStart: false,
-    rangeEnd: false,
-    rangeBoundary: false,
-    inRange: false,
-    rangeIndex: false,
-    rangeLength: false,
-    rangeHasStart: false,
-    rangeHasEnd: false,
-    rangePreviewStart: false,
-    rangePreviewEnd: false,
-    rangePreviewBoundary: false,
-    rangePreviewInRange: false,
-    rangePreviewIndex: false,
-    rangePreviewLength: false,
-    rangePreviewHasStart: false,
-    rangePreviewHasEnd: false,
-    isTabTarget: false,
-    ...overrides,
-  };
-}
+const gridMonth = { year: 2026, month: 3 };
+const render = () => null;
+const onPointerDown = () => {};
 
 describe("dayCellInstancePropsAreEqual", () => {
-  it("returns false when a pass-through prop (className) changes", () => {
-    const _derivedState = makeDerived();
-    const prev = { date, _derivedState, className: "a" };
-    const next = { date, _derivedState, className: "b" };
+  // A cell's state comes from the store, so only its props decide whether it
+  // can skip a parent re-render.
+  it.each([
+    {
+      description: "unchanged props are equal",
+      prev: { date, gridMonth, render, className: "a", onPointerDown },
+      next: { date, gridMonth, render, className: "a", onPointerDown },
+      expected: true,
+    },
+    {
+      description: "children are ignored (fresh React elements every render)",
+      prev: { date, children: <span>a</span> },
+      next: { date, children: <span>b</span> },
+      expected: true,
+    },
+    {
+      description: "a changed pass-through prop differs",
+      prev: { date, className: "a" },
+      next: { date, className: "b" },
+      expected: false,
+    },
+    {
+      description: "a new pass-through handler identity differs",
+      prev: { date, onPointerDown: () => {} },
+      next: { date, onPointerDown: () => {} },
+      expected: false,
+    },
+    {
+      description: "a new render function identity differs",
+      prev: { date, render: () => null },
+      next: { date, render: () => null },
+      expected: false,
+    },
+    {
+      description: "a new gridMonth identity differs",
+      prev: { date, gridMonth: { year: 2026, month: 3 } },
+      next: { date, gridMonth: { year: 2026, month: 3 } },
+      expected: false,
+    },
+    {
+      description: "a different column differs",
+      prev: { date, columnIndex: 0 },
+      next: { date, columnIndex: 1 },
+      expected: false,
+    },
+  ])("$description", ({ prev, next, expected }) => {
     expect(dayCellInstancePropsAreEqual(prev as never, next as never)).toBe(
-      false,
-    );
-  });
-
-  it("returns false when a pass-through handler identity changes", () => {
-    const _derivedState = makeDerived();
-    const prev = { date, _derivedState, onPointerDown: () => {} };
-    const next = { date, _derivedState, onPointerDown: () => {} };
-    expect(dayCellInstancePropsAreEqual(prev as never, next as never)).toBe(
-      false,
-    );
-  });
-
-  it("returns true when pass-through props are unchanged", () => {
-    const _derivedState = makeDerived();
-    const onPointerDown = () => {};
-    const prev = { date, _derivedState, className: "a", onPointerDown };
-    const next = { date, _derivedState, className: "a", onPointerDown };
-    expect(dayCellInstancePropsAreEqual(prev as never, next as never)).toBe(
-      true,
-    );
-  });
-
-  it("still ignores children (fresh React elements every render)", () => {
-    const _derivedState = makeDerived();
-    const prev = { date, _derivedState, children: <span>a</span> };
-    const next = { date, _derivedState, children: <span>b</span> };
-    expect(dayCellInstancePropsAreEqual(prev as never, next as never)).toBe(
-      true,
-    );
-  });
-
-  it("returns false when a derived-state field changes", () => {
-    const prev = { date, _derivedState: makeDerived({ selected: false }) };
-    const next = { date, _derivedState: makeDerived({ selected: true }) };
-    expect(dayCellInstancePropsAreEqual(prev as never, next as never)).toBe(
-      false,
+      expected,
     );
   });
 });
 
 describe("dayButtonInnerPropsAreEqual", () => {
-  it("returns false when a pass-through prop changes", () => {
-    const _derivedState = makeDerived();
-    const prev = { date, _derivedState, "data-x": "1" };
-    const next = { date, _derivedState, "data-x": "2" };
+  const _state = {};
+  it.each([
+    {
+      description: "unchanged props and state are equal",
+      prev: { date, _state, "data-x": "1" },
+      next: { date, _state, "data-x": "1" },
+      expected: true,
+    },
+    {
+      description: "a changed pass-through prop differs",
+      prev: { date, _state, "data-x": "1" },
+      next: { date, _state, "data-x": "2" },
+      expected: false,
+    },
+    {
+      description: "a new cell state object differs",
+      prev: { date, _state: {} },
+      next: { date, _state: {} },
+      expected: false,
+    },
+  ])("$description", ({ prev, next, expected }) => {
     expect(dayButtonInnerPropsAreEqual(prev as never, next as never)).toBe(
-      false,
-    );
-  });
-
-  it("returns true when pass-through props are unchanged", () => {
-    const _derivedState = makeDerived();
-    const prev = { date, _derivedState, "data-x": "1" };
-    const next = { date, _derivedState, "data-x": "1" };
-    expect(dayButtonInnerPropsAreEqual(prev as never, next as never)).toBe(
-      true,
+      expected,
     );
   });
 });
