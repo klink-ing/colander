@@ -48,7 +48,7 @@ jobs:
       # <<<
 
       - name: Release
-        uses: klink-ing/release-kit/actions/release@085f08e2e5ab3b755c7db706540ba0707d890886 # v1.2.0
+        uses: klink-ing/release-kit/actions/release@fc0ef61e396361ce12219bea8a8b86fe656c62fa # v1.4.0
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           integration-branch: main
@@ -67,7 +67,7 @@ jobs:
     steps:
       - name: Sync
         id: sync
-        uses: klink-ing/release-kit/actions/sync@085f08e2e5ab3b755c7db706540ba0707d890886 # v1.2.0
+        uses: klink-ing/release-kit/actions/sync@fc0ef61e396361ce12219bea8a8b86fe656c62fa # v1.4.0
         with:
           client-id: ${{ vars.RELEASE_BOT_CLIENT_ID }}
           private-key: ${{ secrets.RELEASE_BOT_PRIVATE_KEY }}
@@ -82,7 +82,7 @@ jobs:
       issues: write
     steps:
       - name: Open or update issues
-        uses: klink-ing/release-kit/actions/report-failure@085f08e2e5ab3b755c7db706540ba0707d890886 # v1.2.0
+        uses: klink-ing/release-kit/actions/report-failure@fc0ef61e396361ce12219bea8a8b86fe656c62fa # v1.4.0
         with:
           release-result: ${{ needs.release.result }}
           sync-result: ${{ needs.sync.result }}

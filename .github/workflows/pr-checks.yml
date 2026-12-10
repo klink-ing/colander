@@ -17,6 +17,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check the title and release note
-        uses: klink-ing/release-kit/actions/check-pr@085f08e2e5ab3b755c7db706540ba0707d890886 # v1.2.0
+        uses: klink-ing/release-kit/actions/check-pr@fc0ef61e396361ce12219bea8a8b86fe656c62fa # v1.4.0
         with:
           integration-branch: main
